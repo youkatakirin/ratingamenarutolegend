@@ -27,7 +27,7 @@
    Сохрани `shots/game-N.jpg`. Сверяй цифры с процентами у полос (сумма по команде = 100%).
 5. Формат матча и правила очков — в README.md (бонусы серий, MVP/SVP +5 и штрафы (поле `ban`) сайт считает сам; в `d` только очки команды).
    Ники приводить к `roster`: Inneska→Inesska, YVNKXX→[YVN-KXX], letan_→letan, Panda_95→Panda95, Kimetsu_No→KimEtsu_No,
-   Black_Reaper→black_reaper, Milancore→milancore, adsasd→Adsasd, Kuuhaku→Kuhakuu, Frieren→Sutafokkusu.
+   Black_Reaper→black_reaper, Milancore→milancore, adsasd→Adsasd, Kuuhaku→Kuhakuu, Frieren→Sutafokkusu, IoriYagami→Electro_Dan.
    Itadori#289→KimEtsu_No, Nanaya→ShikiNanaya, Lirik_Nivs→Margylis. Пустые пятые слоты на скриншоте — зрители.
    На скриншоте и на ac ники бывают подменены (спуфер): PRO100_SANYA = Magistor, akuma = nekt0, kanzensaimin и Jackson- = KimEtsu_No — пиши ники из Discord,
    а строки сопоставляй по героям с ac.narutolegend.dog. Пометка [Leave] на скриншоте — не штраф; штраф только если он написан в сообщении (блокировок с 30.10 нет — только очки).
@@ -36,6 +36,7 @@
    проверить страницу (jsdom или браузер), commit + push в main. Отчёт Prince — коротко по-русски: игры, MVP/SVP, таблица, сомнения.
 
 ## Итоги от бота Headdyson
+С 29 ноября карточки в новом виде (components v2): «Immortal League — игра #N», «Победители · …» с очками в скобках (это очки narutolegend.dog, у нас свои), «Баны следующей игры», картинка в галерее (`discord/files/<id>-c0.png`). Бот читает их сам. Если игру уже добавили с narutolegend.dog/ac, а карточка пришла позже, бот держит её в inbox с `"on_site": true`, пока у игры на сайте нет `shot`: возьми оттуда скриншот, урон по зданиям, полученный урон и время.
 
 - Бот синхронизации читает карточки «ИТОГ ИГРЫ» (embed): составы, победитель, скриншот (`discord/files/<id>-e0.png`). Повтор итога игры, уже записанной на сайте, помечается `dup_of` и не получает номер.
 - В карточке нет организатора, первого пика и банов. Баны — герои победителей. Первый пик определяется номером игры: нечётная — Альянс, чётная — Акацуки (так было во всех играх сезона). Если организатор не написан, поле `org` не ставится, а в логи добавляется заметка.
