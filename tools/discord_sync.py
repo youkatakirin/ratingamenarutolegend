@@ -102,7 +102,23 @@ def unforward(msg):
         msg["content"] = msg.get("content") or inner.get("content", "")
         msg["embeds"] = msg.get("embeds", []) + inner.get("embeds", [])
         msg["attachments"] = msg.get("attachments", []) + inner.get("attachments", [])
+        msg["components"] = msg.get("components", []) + inner.get("components", [])
     return msg
+
+
+def component_parts(items, texts, media):
+    """Newer bot cards (Discord components v2) keep their text and pictures in components, not embeds."""
+    for c in items or []:
+        kind = c.get("type")
+        if kind == 10 and c.get("content"):  # text display
+            texts.append(c["content"].strip())
+        elif kind == 11:  # thumbnail
+            media.append((c.get("media") or {}).get("url"))
+        elif kind == 12:  # media gallery
+            media.extend((i.get("media") or {}).get("url") for i in c.get("items", []))
+        component_parts(c.get("components"), texts, media)
+        if c.get("accessory"):
+            component_parts([c["accessory"]], texts, media)
 
 
 def embed_text(msg):
@@ -116,12 +132,14 @@ def embed_text(msg):
             out.append(f"{f.get('name', '').strip()}:\n{f.get('value', '').strip()}")
         if em.get("footer", {}).get("text"):
             out.append(em["footer"]["text"].strip())
+    component_parts(msg.get("components"), out, [])
     return "\n".join(out)
 
 
 def embed_result(text):
-    low = text.lower()
-    return "итог" in low.split("\n")[0] and "обедитель" in text
+    # "📊 ИТОГИ ИГРЫ #123 … Победитель" or, since 29 Nov, "Immortal League — игра #126 … Победители · Альянс"
+    first = text.lower().split("\n")[0]
+    return ("итог" in first or "immortal league" in first) and "обедител" in text
 
 
 def site_last_game():
@@ -133,7 +151,9 @@ def site_last_game():
 def save_files(msg):
     names = []
     for i, a in enumerate(msg.get("attachments", [])):
-        if not (a.get("content_type") or "").startswith("image/") or a.get("size", 0) > MAX_FILE:
+        picture = (a.get("content_type") or "").startswith("image/") or \
+            os.path.splitext(a.get("filename", ""))[1].lower() in (".png", ".jpg", ".jpeg", ".webp")
+        if not picture or a.get("size", 0) > MAX_FILE:
             continue
         ext = os.path.splitext(a.get("filename", ""))[1].lower() or ".png"
         rel = f"discord/files/{msg['id']}-{i}{ext}"
@@ -157,6 +177,19 @@ def save_files(msg):
             with open(path, "wb") as f:
                 f.write(data)
         names.append(rel)
+    media = []
+    component_parts(msg.get("components"), [], media)
+    for i, url in enumerate(u for u in media if u and not u.startswith("attachment://")):  # attachment:// ones are saved above
+        rel = f"discord/files/{msg['id']}-c{i}.png"
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            data = get(url)
+            if len(data) > MAX_FILE:
+                continue
+            os.makedirs(FILES, exist_ok=True)
+            with open(path, "wb") as f:
+                f.write(data)
+        names.append(rel)
     return names
 
 
@@ -167,12 +200,18 @@ def drop_files(entry):
             os.remove(path)
 
 
+def site_games():
+    html = open(os.path.join(ROOT, "index.html"), encoding="utf8").read()
+    block = re.search(r'id="season-data">(.*?)</script>', html, re.S).group(1)
+    return {m["n"]: m for m in json.loads(block)["matches"]}
+
+
 def site_recent():
     """The last games already on the site, as (UTC time, nicks text, label)."""
     html = open(os.path.join(ROOT, "index.html"), encoding="utf8").read()
     block = re.search(r'id="season-data">(.*?)</script>', html, re.S).group(1)
     out = []
-    for m in json.loads(block)["matches"][-3:]:
+    for m in json.loads(block)["matches"][-5:]:
         stamp = re.match(r"(\d+)-(\d+)-(\d+)T(\d+):(\d+)", m["date"])
         when = calendar.timegm(tuple(int(x) for x in stamp.groups()) + (0,)) - 5 * 3600  # site times are UTC+5
         nicks = " ".join(r["p"] for r in m.get("alliance", []) + m.get("akatsuki", []))
@@ -188,6 +227,8 @@ def mark_duplicates(entries):
             continue
         if e.get("embed") and not e.get("typed"):  # a numbered card is its own game
             nicks = [n.strip().lower() for n in re.findall(r"—\s*(\S[^\n]*)", e["text"])]
+            # newer cards: "Reyin (Киллер Би) [+25]"
+            nicks += [n.lower() for n in re.findall(r"^[\s•*`-]*([^\s(*`]+)[*`]*\s*\([^)\n]+\)\s*\[[+−-]?\d+\]", e["text"], re.M)]
             for when, low, label, _ in seen:
                 if len(nicks) >= 6 and abs(post_time(e) - when) <= 40 * 60 and sum(n in low for n in nicks) >= 5:
                     e["result"], e["dup_of"] = False, label
@@ -200,7 +241,7 @@ def drop_known_ac(state):
     """A match whose ac page is already on the site is a repeat summary."""
     srcs = {s for *_, s in site_recent() if s}
     for e in state["messages"]:
-        if e["result"] and (e.get("ac") or {}).get("src") in srcs:
+        if e["result"] and not e.get("on_site") and (e.get("ac") or {}).get("src") in srcs:
             e["result"], e["dup_of"] = False, f"ac#{e['ac']['src']}"
 
 
@@ -224,16 +265,24 @@ def prune(state, site_last):
     if site_last <= state["base_game"] and not done:
         return
     edge = int(done[-1]["id"]) if done else 0
-    keep = []
+    games = site_games()
+    keep, hold = [], []
     for e in state["messages"]:
         if int(e["id"]) <= edge:
+            # a numbered card for a game added from narutolegend.dog/ac before the card came: keep its screenshot until the site has one
+            m = games.get(e.get("game")) if e.get("embed") and e.get("typed") else None
+            if m and e.get("files") and not m.get("shot"):
+                e["on_site"] = True
+                keep.append(e)
+                hold.append(int(e["id"]))
+                continue
             drop_files(e)
         else:
             keep.append(e)
     state["messages"] = keep
     state["base_game"] = max(site_last, state["base_game"])
     if edge:
-        state["after"] = str(edge)
+        state["after"] = str(min(hold) - 1 if hold else edge)  # held cards must be read again next time
 
 
 class Page(html.parser.HTMLParser):
@@ -382,7 +431,7 @@ def main():
         embed = embed_text(m)
         if embed:
             text = (text + "\n" + embed).strip() if text else embed
-        if m.get("type", 0) not in (0, 19) or not (text or m.get("attachments")):
+        if m.get("type", 0) not in (0, 19, 20, 23) or not (text or m.get("attachments")):
             continue
         old = known.get(m["id"])
         result = is_result(text) or bool(embed and embed_result(embed))
