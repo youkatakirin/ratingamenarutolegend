@@ -138,8 +138,11 @@ def embed_text(msg):
 
 def embed_result(text):
     # "📊 ИТОГИ ИГРЫ #123 … Победитель" or, since 29 Nov, "Immortal League — игра #126 … Победители · Альянс"
+    # "Подтверждение итогов … Осталось выбрать победителя!" is only the line-ups, the game is not over yet
     first = text.lower().split("\n")[0]
-    return ("итог" in first or "immortal league" in first) and "обедител" in text
+    if "подтвержд" in first:
+        return False
+    return ("итог" in first or "immortal league" in first) and bool(re.search(r"обедител[ьи]\**\s*[:·]", text))
 
 
 def site_last_game():
