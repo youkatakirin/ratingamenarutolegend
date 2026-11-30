@@ -436,6 +436,9 @@ def main():
         old = known.get(m["id"])
         result = is_result(text) or bool(embed and embed_result(embed))
         typed = TYPED.search(text.split("\n")[0]) if result else None
+        unnumbered = result and embed and not typed and "immortal league" in text.lower().split("\n")[0]
+        if unnumbered:  # "Immortal League — матч" without a number is a game outside the rating list
+            result = False
         e = {
             "id": m["id"],
             "time": m["timestamp"],
@@ -444,6 +447,7 @@ def main():
             "result": result,
             "embed": bool(embed),
             "typed": int(typed.group(1)) if typed else None,
+            **({"unnumbered": True} if unnumbered else {}),
             "text": text,
             "files": (old or {}).get("files") or save_files(m),
             "ac": (old or {}).get("ac"),
