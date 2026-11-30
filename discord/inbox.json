@@ -1,62 +1,7 @@
 {
   "channel": "1180907593493925958",
-  "after": "1576336257414471760",
-  "base_game": 126,
-  "messages": [
-    {
-      "id": "1576614614412562454",
-      "time": "2026-11-29T15:03:36.159000+00:00",
-      "edited": null,
-      "author": "Headdyson",
-      "result": true,
-      "embed": true,
-      "typed": null,
-      "text": "🏁 **Immortal League — матч**\n⚙️ **Режим:** <:immortal:1215094122025853000> immortal\n⏱ 62 мин · Матч #2093\n⭐ **MVP:** Initio (Мадара)   🛡 **SVP:** black_reaper (Асума)\n🏆 **Победители · Альянс**\nInitio (Мадара) [+25]\nSoulWind (Раса) [+20]\nmilancore (Саске) [+20]\nLouskilL (Хан) [+20]\n💀 **Проигравшие · Акацуки**\nblack_reaper (Асума) [-15]\nInesska (Какаши) [-20]\nPro100sada (Кисаме) [-20]\nAnteyli (Хаку) [-20]",
-      "files": [],
-      "ac": null,
-      "game": 127
-    },
-    {
-      "id": "1576622232426385441",
-      "time": "2026-11-29T15:33:52.435000+00:00",
-      "edited": null,
-      "author": "Headdyson",
-      "result": true,
-      "embed": true,
-      "typed": null,
-      "text": "🏁 **Immortal League — матч**\n⚙️ **Режим:** <:immortal:1215094122025853000> immortal\n⏱ 80 мин · Матч #2094\n⭐ **MVP:** laineq (Хаку)   🛡 **SVP:** SAND (Наруто)\n🏆 **Победители · Альянс**\nlaineq (Хаку) [+25]\nReyin (Орочимару) [+20]\nBlack_White (Кисаме) [+20]\ntenros (Раса) [+20]\n💀 **Проигравшие · Акацуки**\nSAND (Наруто) [-10]\nMyamm (Мадара) [-20]\nLil_Happy (Хирузен) [-20]\nGengo (Обито) [-20]",
-      "files": [],
-      "ac": null,
-      "game": 128
-    },
-    {
-      "id": "1576642767356952577",
-      "time": "2026-11-29T16:55:28.344000+00:00",
-      "edited": null,
-      "author": "Headdyson",
-      "result": true,
-      "embed": true,
-      "typed": null,
-      "text": "🏁 **Immortal League — матч**\n⚙️ **Режим:** <:immortal:1215094122025853000> immortal\n⏱ 84 мин · Матч #2101\n⭐ **MVP:** Black_White (Ягура)   🛡 **SVP:** milancore (Хаку)\n🏆 **Победители · Альянс**\nBlack_White (Ягура) [+25]\nlaineq (Кимимаро) [+20]\nReyin (Канкуро) [+20]\ntenros (Хан) [+20]\n💀 **Проигравшие · Акацуки**\nmilancore (Хаку) [-15]\nInitio (Асума) [-20]\nLouskilL (Киллер Би) [-20]\nSoulWind (Гаара) [-20]",
-      "files": [],
-      "ac": null,
-      "game": 129
-    },
-    {
-      "id": "1577044087415250994",
-      "time": "2026-11-30T19:30:10.502000+00:00",
-      "edited": null,
-      "author": "Headdyson",
-      "result": true,
-      "embed": true,
-      "typed": 128,
-      "text": "📊 ИТОГИ ИГРЫ #128\n**Организатор:** <@351034327561404418>\n<:kon:1566893428187332748> Альянс:\n• <@911517732510498846> — **ByGbIGA** 🇦\n• <@285120387249995776> — **Sixty** 🇨\n• <@513388258441429014> — **black_reaper** 🇸\n• <@262643189003845633> — **Initio** 🇧\n<:aka:1566892507487273072> Акацуки 🏆:\n• <@351034327561404418> — **Sand** 🇦\n• <@932144767473713203> — **Debronee** 🇨\n• <@1054108022491840663> — **`milancore`** 🇸\n• <@823941043577290803> — **SoulWind** 🇨\n🏆 Победитель:\n**Акацуки**",
-      "files": [
-        "discord/files/1577044087415250994-e0.png"
-      ],
-      "ac": null,
-      "game": 128
-    }
-  ],
+  "after": "1577045874691805246",
+  "base_game": 128,
+  "messages": [],
   "ac_after": 8559
 }
