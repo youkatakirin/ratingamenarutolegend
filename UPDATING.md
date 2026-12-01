@@ -27,7 +27,7 @@
    Сохрани `shots/game-N.jpg`. Сверяй цифры с процентами у полос (сумма по команде = 100%).
 5. Формат матча и правила очков — в README.md (бонусы серий, MVP/SVP +5 и штрафы (поле `ban`) сайт считает сам; в `d` только очки команды).
    Ники приводить к `roster`: Inneska→Inesska, YVNKXX→[YVN-KXX], letan_→letan, Panda_95→Panda95, Kimetsu_No→KimEtsu_No,
-   Black_Reaper→black_reaper, Milancore→milancore, adsasd→Adsasd, Kuuhaku→Kuhakuu, Frieren→Sutafokkusu, IoriYagami→Electro_Dan.
+   Black_Reaper→black_reaper, Milancore→milancore, adsasd→Adsasd, Kuuhaku→Kuhakuu, Frieren→Sutafokkusu, IoriYagami→Electro_Dan, Arrakis→laineq.
    Itadori#289→KimEtsu_No, Nanaya→ShikiNanaya, Lirik_Nivs→Margylis. Пустые пятые слоты на скриншоте — зрители.
    На скриншоте и на ac ники бывают подменены (спуфер): PRO100_SANYA = Magistor, akuma = nekt0, kanzensaimin и Jackson- = KimEtsu_No — пиши ники из Discord,
    а строки сопоставляй по героям с ac.narutolegend.dog. Пометка [Leave] на скриншоте — не штраф; штраф только если он написан в сообщении (блокировок с 30.10 нет — только очки).
