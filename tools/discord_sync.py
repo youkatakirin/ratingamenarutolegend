@@ -173,7 +173,11 @@ def save_files(msg):
         rel = f"discord/files/{msg['id']}-e{i}.png"
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
-            data = get(url)
+            try:
+                data = get(url)
+            except urllib.error.HTTPError as e:  # an expired or removed picture must not stop the whole sync
+                print(f"skip picture of {msg['id']}: HTTP {e.code}")
+                continue
             if len(data) > MAX_FILE:
                 continue
             os.makedirs(FILES, exist_ok=True)
@@ -186,7 +190,11 @@ def save_files(msg):
         rel = f"discord/files/{msg['id']}-c{i}.png"
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
-            data = get(url)
+            try:
+                data = get(url)
+            except urllib.error.HTTPError as e:  # an expired or removed picture must not stop the whole sync
+                print(f"skip picture of {msg['id']}: HTTP {e.code}")
+                continue
             if len(data) > MAX_FILE:
                 continue
             os.makedirs(FILES, exist_ok=True)
