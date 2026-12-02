@@ -1,23 +1,188 @@
 {
   "channel": "1180907593493925958",
-  "after": "1577061342735638619",
-  "base_game": 129,
+  "after": "1577370992760856778",
+  "base_game": 130,
   "messages": [
     {
-      "id": "1577370992760856778",
-      "time": "2026-12-01T17:09:10.810000+00:00",
+      "id": "1577392901065805965",
+      "time": "2026-12-01T18:36:14.157000+00:00",
       "edited": null,
       "author": "Headdyson",
       "result": true,
       "embed": true,
-      "typed": 130,
-      "text": "🏁 **Immortal League — игра #130**\n⚙️ **Режим:** <:immortal:1215094122025853000> immortal\n⏱ 46 мин · Матч #2179\n⭐ **MVP:** SAND (Обито)   🛡 **SVP:** black_reaper (Йондайме Эй)\n🏆 **Победители · Акацуки**\nSAND (Обито) [+25]\nByGbIGA (Кабуто) [+20]\nInitio (Мадара) [+20]\nnekt0 (Ягура) [+20]\n💀 **Проигравшие · Альянс**\nReyin (Хаку) [-20]\nDebronee (Нагато) [-20]\nblack_reaper (Йондайме Эй) [-15]\nlaineq (Наруто) [-20]\n🚫 **Баны следующей игры**\nОбито, Кабуто, Мадара, Ягура",
+      "typed": 131,
+      "text": "🏁 **Immortal League — игра #131**\n⚙️ **Режим:** <:immortal:1215094122025853000> immortal\n⏱ 63 мин · Матч #2180\n⭐ **MVP:** Initio (Хирузен)   🛡 **SVP:** Reyin (Орочимару)\n🏆 **Победители · Альянс**\nInitio (Хирузен) [+25]\nByGbIGA (Саске) [+20]\nJackson- (Джирая) [+20]\nDominating. (Итачи) [+20]\n💀 **Проигравшие · Акацуки**\nReyin (Орочимару) [-15]\nDebronee (Хаку) [-20]\nlaineq (Какаши) [-20]\nSAND (Данзо) [-20]\n🚫 **Баны следующей игры**\nДжирая, Хирузен, Саске, Итачи",
       "files": [
-        "discord/files/1577370992760856778-c0.png"
+        "discord/files/1577392901065805965-c0.png"
       ],
       "ac": null,
-      "game": 130
+      "game": 131
+    },
+    {
+      "id": "1577409771915448330",
+      "time": "2026-12-01T19:43:16.481000+00:00",
+      "edited": null,
+      "author": "Headdyson",
+      "result": true,
+      "embed": true,
+      "typed": 132,
+      "text": "🏁 **Immortal League — игра #132**\n⚙️ **Режим:** <:immortal:1215094122025853000> immortal\n⏱ 27 мин · Матч #2185\n⭐ **MVP:** Reyin (Киллер Би)   🛡 **SVP:** nekt0 (Хаку)\n🏆 **Победители · Альянс**\nReyin (Киллер Би) [+25]\nByGbIGA (Генгецу) [+20]\nJackson- (Сасори) [+20]\nlaineq (Кимимаро) [+20]\n💀 **Проигравшие · Акацуки**\nnekt0 (Хаку) [-15]\nSAND (Зецу) [-20]\nblack_reaper (Гай) [-20]\nDominating. (Мадара) [-20]\n🚫 **Баны следующей игры**\nКиллер Би, Генгецу, Сасори, Кимимаро",
+      "files": [
+        "discord/files/1577409771915448330-c0.png"
+      ],
+      "ac": {
+        "src": 8675,
+        "ends_utc": 1796155620,
+        "kills": [
+          16,
+          28
+        ],
+        "duration_ac": "45:49",
+        "players": [
+          {
+            "nick": "black_reaper",
+            "mvp": false,
+            "hero": "Йондайме Эй",
+            "kda": [
+              7,
+              6,
+              4
+            ],
+            "cs": 132,
+            "gold": 16581,
+            "dmg": 15760,
+            "lvl": 27
+          },
+          {
+            "nick": "Debronee",
+            "mvp": false,
+            "hero": "Нагато",
+            "kda": [
+              5,
+              9,
+              4
+            ],
+            "cs": 83,
+            "gold": 14504,
+            "dmg": 20580,
+            "lvl": 25
+          },
+          {
+            "nick": "Reyin",
+            "mvp": false,
+            "hero": "Хаку",
+            "kda": [
+              3,
+              11,
+              7
+            ],
+            "cs": 96,
+            "gold": 14165,
+            "dmg": 22560,
+            "lvl": 24
+          },
+          {
+            "nick": "laineq",
+            "mvp": false,
+            "hero": "Наруто",
+            "kda": [
+              1,
+              7,
+              6
+            ],
+            "cs": 147,
+            "gold": 16332,
+            "dmg": 13872,
+            "lvl": 24
+          },
+          {
+            "nick": "SAND",
+            "mvp": true,
+            "hero": "Обито",
+            "kda": [
+              10,
+              5,
+              12
+            ],
+            "cs": 123,
+            "gold": 20416,
+            "dmg": 25482,
+            "lvl": 30
+          },
+          {
+            "nick": "ByGbIGA",
+            "mvp": false,
+            "hero": "Кабуто",
+            "kda": [
+              6,
+              7,
+              14
+            ],
+            "cs": 169,
+            "gold": 19833,
+            "dmg": 21202,
+            "lvl": 30
+          },
+          {
+            "nick": "Initio",
+            "mvp": false,
+            "hero": "Мадара",
+            "kda": [
+              6,
+              1,
+              9
+            ],
+            "cs": 190,
+            "gold": 25424,
+            "dmg": 19735,
+            "lvl": 30
+          },
+          {
+            "nick": "nekt0",
+            "mvp": false,
+            "hero": "Ягура",
+            "kda": [
+              6,
+              7,
+              10
+            ],
+            "cs": 109,
+            "gold": 19031,
+            "dmg": 18808,
+            "lvl": 26
+          }
+        ]
+      },
+      "game": 132
+    },
+    {
+      "id": "1577422882345197725",
+      "time": "2026-12-01T20:35:22.251000+00:00",
+      "edited": null,
+      "author": "Headdyson",
+      "result": true,
+      "embed": true,
+      "typed": 133,
+      "text": "📊 ИТОГИ ИГРЫ #133\n**Организатор:** <@351034327561404418>\n<:kon:1566893428187332748> Альянс:\n• **Jackson-**\n• **laineq**\n• **Reyin**\n• **SoulWind**\n<:aka:1566892507487273072> Акацуки 🏆:\n• **black_reaper**\n• **ByGbIGA**\n• **nekt0**\n• **Sutafokkusu**\n🏆 Победитель:\n**Акацуки**\n🚫 Баны на следующую игру:\nКакаши, Югито, Ямато, Хирузен\nСайт:\nhttps://narutolegend.dog/rating/i/48",
+      "files": [],
+      "ac": null,
+      "game": 133
+    },
+    {
+      "id": "1577427644406825053",
+      "time": "2026-12-01T20:54:17.615000+00:00",
+      "edited": null,
+      "author": "Headdyson",
+      "result": true,
+      "embed": true,
+      "typed": 133,
+      "text": "🏁 **Immortal League — игра #133**\n⚙️ **Режим:** <:immortal:1215094122025853000> immortal\n⏱ 57 мин · Матч #2190\n⭐ **MVP:** nekt0 (Югито)   🛡 **SVP:** Reyin (Ягура)\n🏆 **Победители · Акацуки**\nnekt0 (Югито) [+25]\nSutafokkusu (Хирузен) [+20]\nblack_reaper (Какаши) [+20]\nByGbIGA (Ямато) [+20]\n💀 **Проигравшие · Альянс**\nReyin (Ягура) [-15]\nlaineq (Наруто) [-20]\nJackson- (Итачи) [-20]\nSoulWind (Хаку) [-20]\n🚫 **Баны следующей игры**\nХирузен, Какаши, Ямато, Югито",
+      "files": [
+        "discord/files/1577427644406825053-c0.png"
+      ],
+      "ac": null,
+      "game": 133
     }
   ],
-  "ac_after": 8559
+  "ac_after": 8675
 }
