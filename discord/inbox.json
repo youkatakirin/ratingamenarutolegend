@@ -169,6 +169,48 @@
       ],
       "ac": null,
       "game": 135
+    },
+    {
+      "id": "1578090785944113182",
+      "time": "2026-12-03T16:49:22.878000+00:00",
+      "edited": null,
+      "author": "Headdyson",
+      "result": true,
+      "embed": true,
+      "typed": 136,
+      "text": "🏁 **Immortal League — игра #136**\n⚙️ **Режим:** <:immortal:1215094122025853000> immortal\n⏱ 59 мин · Матч #2218\n⭐ **MVP:** Margylis (Хирузен)   🛡 **SVP:** Reyin (Киллер Би)\n🏆 **Победители · Альянс**\nMargylis (Хирузен) [+25]\nJackson- (Сасори) [+20]\nblack_reaper (Обито) [+20]\nBlack_White (Хаку) [+20]\n💀 **Проигравшие · Акацуки**\nDelorane (Раса) [-20]\nReyin (Киллер Би) [-15]\nSAND (Кабуто) [-20]\nDominating. (Данзо) [-20]\n🚫 **Баны следующей игры**\nХаку, Хирузен, Сасори, Обито",
+      "files": [
+        "discord/files/1578090785944113182-c0.png"
+      ],
+      "ac": null,
+      "game": 136
+    },
+    {
+      "id": "1578111063608533135",
+      "time": "2026-12-03T18:09:57.450000+00:00",
+      "edited": "2026-12-03T18:19:23.756000+00:00",
+      "author": "SAND",
+      "result": false,
+      "embed": false,
+      "typed": null,
+      "text": "Jackson -40 Сломал шмотки и ливнул",
+      "files": [],
+      "ac": null
+    },
+    {
+      "id": "1578111676241154118",
+      "time": "2026-12-03T18:12:23.513000+00:00",
+      "edited": null,
+      "author": "Headdyson",
+      "result": true,
+      "embed": true,
+      "typed": 137,
+      "text": "🏁 **Immortal League — игра #137**\n⚙️ **Режим:** <:immortal:1215094122025853000> immortal\n⏱ 69 мин · Матч #2223\n⭐ **MVP:** nekt0 (Ягура)   🛡 **SVP:** Dominating. (Шисуи)\n🏆 **Победители · Акацуки**\nSAND (Раса) [+20]\nnekt0 (Ягура) [+25]\nInitio (Югито) [+20]\nBlack_White (Хан) [+20]\n💀 **Проигравшие · Альянс**\nReyin (Зецу) [-20]\nDominating. (Шисуи) [-15]\nJackson- (Суйгецу) [-20]\nletan_ (Джирая) [-20]\n🚫 **Баны следующей игры**\nРаса, Югито, Хан, Ягура",
+      "files": [
+        "discord/files/1578111676241154118-c0.png"
+      ],
+      "ac": null,
+      "game": 137
     }
   ],
   "ac_after": 8702
