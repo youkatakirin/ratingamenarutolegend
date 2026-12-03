@@ -2,6 +2,174 @@
   "channel": "1180907593493925958",
   "after": "1577427644406825053",
   "base_game": 133,
-  "messages": [],
-  "ac_after": 8675
+  "messages": [
+    {
+      "id": "1577755901744652308",
+      "time": "2026-12-02T18:38:40.263000+00:00",
+      "edited": null,
+      "author": "Headdyson",
+      "result": true,
+      "embed": true,
+      "typed": 134,
+      "text": "🏁 **Immortal League — игра #134**\n⚙️ **Режим:** <:immortal:1215094122025853000> immortal\n⏱ 60 мин · Матч #2202\n⭐ **MVP:** Reyin (Конан)   🛡 **SVP:** black_reaper (Ягура)\n🏆 **Победители · Альянс**\nSutafokkusu (Асума) [+20]\nReyin (Конан) [+25]\nMagistor (Забуза) [+20]\nlaineq (Хаку) [+20]\n💀 **Проигравшие · Акацуки**\nblack_reaper (Ягура) [-15]\nInitio (Мадара) [-20]\nnekt0 (Рок Ли) [-20]\nMargylis (Гаара) [-20]\n🚫 **Баны следующей игры**\nАсума, Хаку, Забуза, Конан",
+      "files": [
+        "discord/files/1577755901744652308-c0.png"
+      ],
+      "ac": null,
+      "game": 134
+    },
+    {
+      "id": "1577795947960868905",
+      "time": "2026-12-02T21:17:48.025000+00:00",
+      "edited": null,
+      "author": "SAND",
+      "result": true,
+      "embed": true,
+      "typed": 135,
+      "text": "📊 ИТОГИ ИГРЫ #135\n**Организатор:** <@351034327561404418>\n<:kon:1566893428187332748> Альянс 🏆:\n• <@351034327561404418> — **Sand** 🇦\n• <@513388258441429014> — **black_reaper** 🇸\n• <@793910851475079168> — **nekt0** 🇦\n• <@262643189003845633> — **Initio** 🇧\n<:aka:1566892507487273072> Акацуки:\n• <@814184179956711456> — **laineq** 🇦\n• <@795958750074765322> — **Dominating.** 🇧\n• <@820403307390173254> — **Sutafokkusu** 🇦\n• <@995689044501602334> — **Reyin** 🇦\n🏆 Победитель:\n**Альянс**",
+      "files": [
+        "discord/files/1577795947960868905-e0.png"
+      ],
+      "ac": {
+        "src": 8702,
+        "ends_utc": 1796247420,
+        "kills": [
+          32,
+          23
+        ],
+        "duration_ac": "60:25",
+        "players": [
+          {
+            "nick": "Reyin",
+            "mvp": true,
+            "hero": "Конан",
+            "kda": [
+              13,
+              3,
+              7
+            ],
+            "cs": 142,
+            "gold": 24527,
+            "dmg": 26735,
+            "lvl": 30
+          },
+          {
+            "nick": "laineq",
+            "mvp": false,
+            "hero": "Хаку",
+            "kda": [
+              8,
+              7,
+              9
+            ],
+            "cs": 271,
+            "gold": 31991,
+            "dmg": 18788,
+            "lvl": 30
+          },
+          {
+            "nick": "Sutafokkusu",
+            "mvp": false,
+            "hero": "Асума",
+            "kda": [
+              6,
+              12,
+              10
+            ],
+            "cs": 145,
+            "gold": 20723,
+            "dmg": 27195,
+            "lvl": 30
+          },
+          {
+            "nick": "Magistor",
+            "mvp": false,
+            "hero": "Забуза",
+            "kda": [
+              5,
+              2,
+              16
+            ],
+            "cs": 208,
+            "gold": 25545,
+            "dmg": 22381,
+            "lvl": 30
+          },
+          {
+            "nick": "black_reaper",
+            "mvp": false,
+            "hero": "Ягура",
+            "kda": [
+              10,
+              8,
+              3
+            ],
+            "cs": 220,
+            "gold": 25297,
+            "dmg": 26940,
+            "lvl": 30
+          },
+          {
+            "nick": "nekt0",
+            "mvp": false,
+            "hero": "Рок Ли",
+            "kda": [
+              6,
+              7,
+              2
+            ],
+            "cs": 347,
+            "gold": 28383,
+            "dmg": 14473,
+            "lvl": 30
+          },
+          {
+            "nick": "Initio",
+            "mvp": false,
+            "hero": "Мадара",
+            "kda": [
+              5,
+              10,
+              5
+            ],
+            "cs": 203,
+            "gold": 21553,
+            "dmg": 21204,
+            "lvl": 30
+          },
+          {
+            "nick": "Margylis",
+            "mvp": false,
+            "hero": "Гаара",
+            "kda": [
+              2,
+              9,
+              7
+            ],
+            "cs": 140,
+            "gold": 18549,
+            "dmg": 8449,
+            "lvl": 30
+          }
+        ]
+      },
+      "game": 135
+    },
+    {
+      "id": "1577796230397034596",
+      "time": "2026-12-02T21:18:55.363000+00:00",
+      "edited": null,
+      "author": "Headdyson",
+      "result": true,
+      "embed": true,
+      "typed": 135,
+      "text": "🏁 **Immortal League — игра #135**\n⚙️ **Режим:** <:immortal:1215094122025853000> immortal\n⏱ 58 мин · Матч #2212\n⭐ **MVP:** nekt0 (Ягура)   🛡 **SVP:** Reyin (Киллер Би)\n🏆 **Победители · Альянс**\nnekt0 (Ягура) [+25]\nblack_reaper (Шисуи) [+20]\nInitio (Мадара) [+20]\nSAND (Сакура) [+20]\n💀 **Проигравшие · Акацуки**\nSutafokkusu (Хирузен) [-20]\nlaineq (Наруто) [-20]\nReyin (Киллер Би) [-15]\nDominating. (Кисаме) [-20]\n🚫 **Баны следующей игры**\nСакура, Шисуи, Мадара, Ягура",
+      "files": [
+        "discord/files/1577796230397034596-c0.png"
+      ],
+      "ac": null,
+      "game": 135
+    }
+  ],
+  "ac_after": 8702
 }
