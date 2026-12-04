@@ -251,7 +251,12 @@ def mark_duplicates(entries):
 def drop_known_ac(state):
     """A match whose ac page is already on the site is a repeat summary."""
     srcs = {s for *_, s in site_recent() if s}
+    last = max(site_games() or [0])
     for e in state["messages"]:
+        if e.get("embed") and (e.get("typed") or 0) > last:
+            if (e.get("ac") or {}).get("src") in srcs:  # a numbered card for a new game: the ac pick was wrong, not the card
+                e.pop("ac")
+            continue
         if e["result"] and not e.get("on_site") and (e.get("ac") or {}).get("src") in srcs:
             e["result"], e["dup_of"] = False, f"ac#{e['ac']['src']}"
 
@@ -399,9 +404,12 @@ def find_ac(state):
     if not ids:
         return
     floor = max(state.get("ac_after", 0), ids[0] - AC_SCAN)
+    used = {s for *_, s in site_recent() if s}  # an ac match already on the site belongs to that game, not to a new post
     for src in range(ids[0], floor, -1):
         if not want:
             break
+        if src in used:
+            continue
         m = ac_match(src)
         time.sleep(0.2)
         if not m:
