@@ -2,6 +2,19 @@
   "channel": "1180907593493925958",
   "after": "1578202849387614279",
   "base_game": 140,
-  "messages": [],
+  "messages": [
+    {
+      "id": "1578343018644250676",
+      "time": "2026-12-04T09:31:39.840000+00:00",
+      "edited": null,
+      "author": "prince丶",
+      "result": false,
+      "embed": false,
+      "typed": null,
+      "text": "SAND -20 вылет игра 133\nblack_reaper -20 отказ играть(не зашел в лобби) игра 131\nlaineq -20 не выдал наказания в специальном чате",
+      "files": [],
+      "ac": null
+    }
+  ],
   "ac_after": 8741
 }
