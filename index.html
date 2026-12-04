@@ -234,6 +234,15 @@ h3 { font-size: 18px; letter-spacing: 0.04em; }
 .dos .dz-awd .l { font-size: 12px; color: var(--muted); }
 .dos .dz-awd.mvp .v { color: var(--gold); text-shadow: 0 0 18px rgba(255, 201, 74, 0.35); }
 .dos .dz-awd.svp .v { color: #c9d3e0; }
+.dos .dz-ah { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+.dos .dz-ah .ah { position: relative; display: inline-grid; place-items: center; min-width: 34px; height: 34px; }
+.dos .dz-ah .hi { width: 34px; height: 34px; border: 1px solid var(--line-2); }
+.dos .dz-ah .ah b {
+  position: absolute; right: -5px; bottom: -5px; min-width: 17px; padding: 0 3px; font-size: 11px; line-height: 16px; text-align: center;
+  color: #07090f; background: var(--gold); border-radius: 8px;
+}
+.dos .dz-awd.svp .dz-ah .ah b { background: #c9d3e0; }
+.dos .dz-ah .ah.more { font-size: 12px; color: var(--muted); border: 1px dashed var(--line-2); }
 .dos .dz-awd.neg .v { color: var(--loss); }
 .dos .dz-awd.neg.clean .v { color: var(--win); }
 .dos-note { margin: 0; font-size: 13px; color: var(--muted); }
@@ -714,6 +723,11 @@ a.btn { display: inline-block; text-decoration: none; }
 .list-row .hn { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .list-row .hn b { font-weight: 600; }
 .list-row .hn .hi { width: 32px; height: 32px; }
+.list-row .hn .ht { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.haw { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.haw i { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 2px 6px; border: 1px solid currentColor; line-height: 1.2; white-space: nowrap; }
+.haw i.m { color: var(--gold); background: rgba(255, 201, 74, 0.1); }
+.haw i.s { color: var(--svp); background: rgba(201, 211, 224, 0.08); }
 .ht-chip {
   font: inherit; font-weight: 600; color: var(--ink); display: inline-flex; padding: 6px 12px; background: var(--panel-2);
   border: 1px solid var(--line-2); transform: skewX(-8deg); cursor: pointer;
@@ -23894,8 +23908,10 @@ img { max-width: 100%; }
         if (x.award === 'MVP') s.mvp++;
         if (x.award === 'SVP') s.svp++;
         if (x.hero) {
-          var h = s.heroes[x.hero] || (s.heroes[x.hero] = { g: 0, w: 0 });
+          var h = s.heroes[x.hero] || (s.heroes[x.hero] = { g: 0, w: 0, mvp: 0, svp: 0 });
           h.g++; if (won) h.w++;
+          if (x.award === 'MVP') h.mvp++;
+          if (x.award === 'SVP') h.svp++;
         }
         m[side].forEach(function (y) {
           if (y.p === x.p) return;
@@ -24450,6 +24466,21 @@ img { max-width: 100%; }
   function mateRowHTML(s, n, cls, label) {
     return '<div class="mate ' + cls + '">' + avatar(stats[n]) + '<span class="t"><em>' + label + '</em>' + plink(n) + '</span><span class="r">' + wl(s.mates[n]) + '</span></div>';
   }
+  // MVP and SVP a player earned on one hero, as small labels next to the hero
+  function heroAwardsHTML(x) {
+    return (x.mvp || x.svp) ? '<span class="haw">' + (x.mvp ? '<i class="m" title="MVP на этом герое">MVP' + (x.mvp > 1 ? ' ×' + x.mvp : '') + '</i>' : '') +
+      (x.svp ? '<i class="s" title="SVP на этом герое">SVP' + (x.svp > 1 ? ' ×' + x.svp : '') + '</i>' : '') + '</span>' : '';
+  }
+  // heroes on which the player earned MVP (or SVP), most first
+  function awardHeroesHTML(s, kind) {
+    var hs = Object.keys(s.heroes).filter(function (h) { return s.heroes[h][kind]; })
+      .sort(function (a, b) { return s.heroes[b][kind] - s.heroes[a][kind] || a.localeCompare(b); });
+    if (!hs.length) return '';
+    var shown = hs.slice(0, 6), more = hs.length - shown.length;
+    return '<span class="dz-ah">' + shown.map(function (h) {
+      return '<span class="ah" title="' + esc(h) + ': ' + kind.toUpperCase() + ' ×' + s.heroes[h][kind] + '">' + heroPic(h) + '<b>' + s.heroes[h][kind] + '</b></span>';
+    }).join('') + (more > 0 ? '<span class="ah more" title="' + esc(hs.slice(6).map(function (h) { return h + ' ×' + s.heroes[h][kind]; }).join(', ')) + '">+' + more + '</span>' : '') + '</span>';
+  }
   function dosCard(cls, title, note, body) {
     return '<section class="dos-card ' + cls + '"><div class="dos-h"><h4>' + title + '</h4>' + (note ? '<small>' + note + '</small>' : '') + '</div>' + body + '</section>';
   }
@@ -24490,8 +24521,8 @@ img { max-width: 100%; }
     var pens = penaltyLog.filter(function (p) { return p.p === s.name && !p.reset; });
     var penPts = pens.reduce(function (t, p) { return t + (p.pts || 0); }, 0);
     cards.push(card('c-aka wide', 'НАГРАДЫ И ШТРАФЫ', '', '<div class="dz-awds">' +
-      '<div class="dz-awd mvp"><span class="v">' + s.mvp + '</span><span class="l">MVP</span></div>' +
-      '<div class="dz-awd svp"><span class="v">' + s.svp + '</span><span class="l">SVP</span></div>' +
+      '<div class="dz-awd mvp"><span class="v">' + s.mvp + '</span><span class="l">MVP</span>' + awardHeroesHTML(s, 'mvp') + '</div>' +
+      '<div class="dz-awd svp"><span class="v">' + s.svp + '</span><span class="l">SVP</span>' + awardHeroesHTML(s, 'svp') + '</div>' +
       '<div class="dz-awd neg' + (pens.length ? '' : ' clean') + '"><span class="v">' + (pens.length ? signed(penPts) : '0') + '</span><span class="l">' +
       (pens.length ? pens.length + ' ' + plural(pens.length, 'штраф', 'штрафа', 'штрафов') : 'без штрафов') + '</span></div></div>'));
     return '<div class="dos">' + cards.join('') + '</div>' + (s.g < 5 ? '<p class="dos-note">Игр пока мало, выводы предварительные.</p>' : '');
@@ -24619,7 +24650,7 @@ img { max-width: 100%; }
     html += '<div class="sec" style="gap:10px"><h3>ГЕРОИ</h3><div class="panel list">' +
       (hs.length ? hs.map(function (h) {
         var x = s.heroes[h];
-        return '<div class="list-row"><span class="hn">' + heroImg(h) + '<b>' + esc(h) + '</b></span><span class="meta">' + x.g + ' ' + plural(x.g, 'игра', 'игры', 'игр') + '</span><span>' + x.w + ' – ' + (x.g - x.w) + '</span></div>';
+        return '<div class="list-row"><span class="hn">' + heroImg(h) + '<span class="ht"><b>' + esc(h) + '</b>' + heroAwardsHTML(x) + '</span></span><span class="meta">' + x.g + ' ' + plural(x.g, 'игра', 'игры', 'игр') + '</span><span>' + x.w + ' – ' + (x.g - x.w) + '</span></div>';
       }).join('') : '<div class="list-row"><span class="muted">нет данных</span><span></span><span></span></div>') + '</div></div>';
     var ms = Object.keys(s.mates).sort(function (a, b) { return s.mates[b].g - s.mates[a].g || s.mates[b].w - s.mates[a].w || a.localeCompare(b); }).slice(0, 6);
     html += '<div class="sec" style="gap:10px"><h3>ЧАЩЕ ВСЕГО В КОМАНДЕ С</h3><div class="panel list">' +
