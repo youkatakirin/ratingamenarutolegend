@@ -443,8 +443,99 @@ details.bench summary { cursor: pointer; width: fit-content; }
 
 /* Records */
 .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.se-wrap { gap: 10px; margin-bottom: 18px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold); }
-.se-wrap h3 { color: var(--gold); }
+.se-wrap { display: grid; gap: 10px; padding: 16px 18px; background: rgba(7, 9, 15, 0.55); border: 1px solid rgba(255, 201, 74, 0.25); }
+.se-wrap[hidden] { display: none; }
+.se-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+.se-wrap h3 { color: var(--gold); margin: 0; }
+/* ---------- season finale ---------- */
+.fin {
+  position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 22px; padding: 34px 30px 26px;
+  border: 1px solid rgba(255, 201, 74, 0.45);
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255, 201, 74, 0.26), transparent 60%),
+    radial-gradient(60% 50% at 0% 100%, rgba(47, 155, 255, 0.14), transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, rgba(255, 58, 92, 0.16), transparent 70%),
+    linear-gradient(180deg, #120e08, #07090f 70%);
+  box-shadow: 0 0 70px rgba(255, 170, 40, 0.16), inset 0 1px 0 rgba(255, 228, 160, 0.22);
+}
+.fin::before, .fin::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), #fff3c4, var(--gold), transparent); }
+.fin::before { top: 0; } .fin::after { bottom: 0; opacity: 0.6; }
+.fin-fx {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.75;
+  background-image:
+    radial-gradient(2px 2px at 12% 80%, #ffd36b, transparent), radial-gradient(1.5px 1.5px at 28% 60%, #ff9a4a, transparent),
+    radial-gradient(2px 2px at 46% 90%, #ffe39a, transparent), radial-gradient(1.5px 1.5px at 63% 70%, #ff7a4a, transparent),
+    radial-gradient(2px 2px at 78% 85%, #ffd36b, transparent), radial-gradient(1.5px 1.5px at 91% 65%, #ffb35a, transparent),
+    radial-gradient(1.5px 1.5px at 36% 40%, #ffe39a, transparent), radial-gradient(2px 2px at 70% 30%, #ff9a4a, transparent);
+  background-size: 100% 100%; animation: fin-embers 9s linear infinite;
+}
+@keyframes fin-embers { from { transform: translateY(18%); opacity: 0; } 15% { opacity: 0.8; } to { transform: translateY(-40%); opacity: 0; } }
+.fin-head { display: grid; justify-items: center; text-align: center; gap: 8px; }
+.fin-kick { font-size: 12px; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); }
+.fin-title {
+  margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(40px, 9vw, 104px); line-height: 0.95; letter-spacing: 0.04em;
+  background: linear-gradient(100deg, #b9791c 0%, #ffe39a 30%, #fff8e1 45%, var(--gold) 60%, #b9791c 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 26px rgba(255, 190, 60, 0.45)); animation: fin-shine 5s ease-in-out infinite;
+}
+@keyframes fin-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
+.fin-sub { margin: 0; max-width: 620px; color: var(--soft); font-size: 16px; }
+.fin-clock { display: grid; justify-items: center; gap: 2px; margin-top: 6px; }
+.fin-clock .l { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.fin-clock .v { font-family: var(--f-display); font-size: clamp(28px, 5vw, 44px); color: var(--ink); font-variant-numeric: tabular-nums; text-shadow: 0 0 18px rgba(255, 201, 74, 0.35); }
+.fin-clock .v i { font-style: normal; color: var(--gold); font-size: 0.6em; margin: 0 2px; }
+.fin-clock.soon { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); padding: 6px 14px; border: 1px dashed rgba(255, 201, 74, 0.45); }
+.fin-podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 12px; max-width: 760px; width: 100%; justify-self: center; }
+.fin-p { position: relative; display: grid; justify-items: center; text-align: center; gap: 4px; min-width: 0; }
+.fin-crown { font-size: 34px; line-height: 1; color: var(--gold); text-shadow: 0 0 18px rgba(255, 201, 74, 0.8); animation: fin-crown 2.6s ease-in-out infinite; }
+@keyframes fin-crown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.fin-pic {
+  display: block; width: 112px; height: 112px; overflow: hidden; transform: skewX(-8deg); background: #05070c;
+  border: 2px solid var(--line-2); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.fin-pic img { display: block; width: 120%; height: 120%; max-width: none; margin: -10% 0 0 -10%; object-fit: cover; transform: skewX(8deg); }
+.fin-pic.none { display: grid; place-items: center; } .fin-pic.none span { transform: skewX(8deg); font-family: var(--f-display); font-size: 44px; color: var(--gold); }
+.fin-p.p1 .fin-pic { width: 150px; height: 150px; border-color: var(--gold); box-shadow: 0 0 40px rgba(255, 201, 74, 0.5); }
+.fin-p.p2 .fin-pic { border-color: #c9d3e0; box-shadow: 0 0 24px rgba(201, 211, 224, 0.28); }
+.fin-p.p3 .fin-pic { border-color: #d08a4e; box-shadow: 0 0 24px rgba(208, 138, 78, 0.3); }
+.fin-name { margin-top: 6px; font-family: var(--f-display); font-size: 20px; line-height: 1.1; max-width: 100%; overflow-wrap: anywhere; }
+.fin-name a { color: var(--ink); text-decoration: none; }
+.fin-p.p1 .fin-name { font-size: 26px; }
+.fin-pts { font-family: var(--f-display); font-size: 26px; color: var(--gold); line-height: 1; text-shadow: 0 0 16px rgba(255, 201, 74, 0.4); }
+.fin-p.p1 .fin-pts { font-size: 36px; }
+.fin-wl { font-size: 12px; color: var(--muted); }
+.fin-step {
+  display: grid; place-items: center; width: 100%; margin-top: 8px; height: 56px; font-family: var(--f-display);
+  background: linear-gradient(180deg, rgba(201, 211, 224, 0.22), rgba(201, 211, 224, 0.04)); border-top: 2px solid #c9d3e0;
+}
+.fin-step b { font-size: 30px; font-weight: 400; color: #c9d3e0; }
+.fin-p.p1 .fin-step { height: 84px; background: linear-gradient(180deg, rgba(255, 201, 74, 0.32), rgba(255, 201, 74, 0.04)); border-top-color: var(--gold); }
+.fin-p.p1 .fin-step b { font-size: 44px; color: var(--gold); }
+.fin-p.p3 .fin-step { height: 40px; background: linear-gradient(180deg, rgba(208, 138, 78, 0.26), rgba(208, 138, 78, 0.04)); border-top-color: #d08a4e; }
+.fin-p.p3 .fin-step b { color: #d08a4e; font-size: 24px; }
+.fin-race { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; color: var(--soft); font-size: 15px; text-align: center; }
+.fin-race b { color: var(--gold); font-weight: 700; }
+.fin-race a { color: var(--ink); }
+.fin-nums { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.fin-nums div { display: grid; justify-items: center; min-width: 104px; padding: 10px 14px; background: rgba(7, 9, 15, 0.55); border: 1px solid var(--line-2); }
+.fin-nums b { font-family: var(--f-display); font-weight: 400; font-size: 26px; color: var(--ink); line-height: 1.1; }
+.fin-nums span { font-size: 12px; color: var(--muted); }
+@media (max-width: 600px) {
+  .fin { padding: 26px 14px 18px; gap: 18px; }
+  .fin-sub { font-size: 14px; }
+  .fin-podium { gap: 6px; }
+  .fin-pic { width: 76px; height: 76px; }
+  .fin-p.p1 .fin-pic { width: 98px; height: 98px; }
+  .fin-name { font-size: 14px; } .fin-p.p1 .fin-name { font-size: 17px; }
+  .fin-pts { font-size: 19px; } .fin-p.p1 .fin-pts { font-size: 25px; }
+  .fin-wl { font-size: 11px; }
+  .fin-step { height: 42px; } .fin-p.p1 .fin-step { height: 62px; } .fin-p.p3 .fin-step { height: 30px; }
+  .fin-crown { font-size: 26px; }
+  .fin-race { font-size: 13px; }
+  .fin-nums { gap: 6px; } .fin-nums div { min-width: 0; flex: 1 1 30%; padding: 8px 6px; } .fin-nums b { font-size: 20px; }
+  .se-wrap { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .fin-fx, .fin-title, .fin-crown { animation: none; } }
 .se-rules { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--soft); font-size: 14px; }
 .se-rules b { color: var(--gold); }
 .se-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -998,6 +1089,7 @@ img { max-width: 100%; }
       <div class="eyebrow" id="season-line">Naruto Legend 3.0 · рейтинговый сезон</div>
       <h1 class="title">IMMORTAL</h1>
     </div>
+    <section class="fin" id="finale" aria-label="Финал сезона" hidden></section>
     <section class="lead" id="leader" aria-label="Лидер сезона" hidden></section>
     <div class="vs" aria-label="Победы сторон">
       <div class="side a"><div><span class="nm">АЛЬЯНС</span><span class="sc" id="t-a">0</span></div></div>
@@ -1014,7 +1106,6 @@ img { max-width: 100%; }
       <div class="panel list" id="ev-list"></div>
       <details class="bench" id="ev-more"><summary>Показать ещё</summary><div class="panel list" id="ev-rest" style="margin-top:8px"></div></details>
     </div>
-    <div class="sec se-wrap" id="se-wrap" hidden></div>
     <div class="sec-head"><h2 id="h-table">ТАБЛИЦА ЛИДЕРОВ</h2><span class="note">нажми на ник — откроется профиль игрока</span></div>
     <div class="lb-tools">
       <input id="lb-q" type="search" placeholder="Найти игрока" aria-label="Найти игрока" autocomplete="off">
@@ -24855,6 +24946,66 @@ img { max-width: 100%; }
   });
   rows.forEach(function (s) { slugFor(s.name); });
 
+  // ---------- Season finale on the main screen (data.seasonEnd) ----------
+  (function () {
+    var box = document.getElementById('finale');
+    if (!SE || !box) return;
+    var played = rows.filter(function (s) { return s.g > 0; });
+    var top = played.slice(0, 3);
+    function mins(d) { var p = String(d || '').split(':').map(Number); return p.length === 2 && !isNaN(p[0]) ? p[0] + (p[1] || 0) / 60 : 0; }
+    var hours = Math.round(matches.reduce(function (a, m) { return a + mins(m.duration); }, 0) / 60);
+    var kills = matches.reduce(function (a, m) { return a + (m.kills ? m.kills[0] + m.kills[1] : 0); }, 0);
+    var recs = SEASON_RECS.concat(GAME_RECS).filter(function (r) { return r.res; }).length;
+    function podium(s, i) {
+      if (!s) return '<div class="fin-p empty"></div>';
+      var slug = slugFor(s.name), u = HERO_ICON[s.mainHero];
+      return '<div class="fin-p p' + (i + 1) + '">' +
+        (i === 0 ? '<span class="fin-crown" aria-hidden="true">♛</span>' : '') +
+        '<a class="fin-pic' + (u ? '' : ' none') + '" href="#' + slug + '" data-go="' + slug + '" aria-label="Профиль ' + esc(s.name) + '">' +
+        (u ? heroImg(s.mainHero) : '<span>' + esc(s.name.charAt(0).toUpperCase()) + '</span>') + '</a>' +
+        '<span class="fin-name">' + plink(s.name) + '</span>' +
+        '<span class="fin-pts">' + signed(s.pts) + '</span>' +
+        '<span class="fin-wl">' + s.w + ' – ' + s.l + ' · ' + pct(s.w, s.g) + '</span>' +
+        '<span class="fin-step"><b>' + s.place + '</b></span></div>';
+    }
+    // podium order: 2 – 1 – 3
+    var pod = [top[1], top[0], top[2]].map(function (s) { return podium(s, top.indexOf(s)); }).join('');
+    var race = [];
+    if (top[1]) race.push('Отрыв лидера — <b>' + (top[0].pts - top[1].pts) + '</b> ' + plural(top[0].pts - top[1].pts, 'очко', 'очка', 'очков') + ' от ' + plink(top[1].name));
+    if (top[2]) {
+      var fight = played.filter(function (s) { return s.place >= 3 && top[2].pts - s.pts <= 20; });
+      if (fight.length > 1) race.push('За бронзу бьются ' + fight.map(function (s) { return plink(s.name) + ' <b>' + signed(s.pts) + '</b>'; }).join(', '));
+    }
+    var when = SE.date ? '<div class="fin-clock" id="fin-clock" role="timer" aria-live="off"></div>' : '<div class="fin-clock soon">Дата финала — совсем скоро</div>';
+    box.innerHTML = '<div class="fin-fx" aria-hidden="true"></div>' +
+      '<div class="fin-head"><span class="fin-kick">Naruto Legend 3.0 · рейтинг Immortal</span>' +
+      '<h2 class="fin-title">ФИНАЛ СЕЗОНА</h2>' +
+      '<p class="fin-sub">Рейтинг подходит к концу. Каждая игра теперь решает, чьё имя останется на вершине.</p>' + when + '</div>' +
+      '<div class="fin-podium">' + pod + '</div>' +
+      (race.length ? '<div class="fin-race">' + race.map(function (r) { return '<span>' + r + '</span>'; }).join('') + '</div>' : '') +
+      '<div class="fin-nums">' +
+        '<div><b>' + matches.length + '</b><span>' + plural(matches.length, 'игра', 'игры', 'игр') + '</span></div>' +
+        '<div><b>' + fmt(kills) + '</b><span>убийств</span></div>' +
+        '<div><b>' + hours + '</b><span>' + plural(hours, 'час', 'часа', 'часов') + ' в игре</span></div>' +
+        '<div><b>' + played.length + '</b><span>' + plural(played.length, 'игрок', 'игрока', 'игроков') + '</span></div>' +
+        '<div><b>' + recs + '</b><span>' + plural(recs, 'рекорд', 'рекорда', 'рекордов') + '</span></div>' +
+      '</div>' +
+      '<div class="se-wrap" id="se-wrap" hidden></div>';
+    box.hidden = false;
+    document.getElementById('hero').classList.add('finale-on');
+    if (SE.date) {
+      var end = new Date(SE.date).getTime(), clock = document.getElementById('fin-clock');
+      var tick = function () {
+        var left = Math.max(0, end - Date.now()), d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, mi = Math.floor(left / 6e4) % 60, se = Math.floor(left / 1e3) % 60;
+        function two(n) { return (n < 10 ? '0' : '') + n; }
+        clock.innerHTML = left ? '<span class="l">До конца сезона</span><span class="v">' + (d ? d + '<i>д</i> ' : '') + two(h) + '<i>:</i>' + two(mi) + '<i>:</i>' + two(se) + '</span>'
+          : '<span class="v">Сезон завершён</span>';
+        if (!left) clearInterval(timer);
+      };
+      var timer = setInterval(tick, 1000); tick();
+    }
+  })();
+
   // ---------- End-of-season bonus on the main screen ----------
   (function () {
     var box = document.getElementById('se-wrap');
@@ -24864,7 +25015,7 @@ img { max-width: 100%; }
     if (SE.orgGame) rules.push('<li><b>+' + SE.orgGame + '</b> организатору за каждую проведённую игру' + (SE.orgExcept && SE.orgExcept.length ? ' (кроме ' + SE.orgExcept.map(esc).join(', ') + ')' : '') + '</li>');
     if (SE.record) rules.push('<li><b>+' + SE.record + '</b> за каждый <a href="#records" data-go="records">рекорд сезона</a> — у кого рекорд в конце сезона, тот и получает</li>');
     box.hidden = false;
-    box.innerHTML = '<div class="sec-head"><h3>БОНУСЫ КОНЦА СЕЗОНА</h3><span class="note">уже учтены в таблице и меняются вместе с рекордами</span></div>' +
+    box.innerHTML = '<div class="se-head"><h3>БОНУСЫ КОНЦА СЕЗОНА</h3><span class="note">уже учтены в таблице и меняются вместе с рекордами</span></div>' +
       '<ul class="se-rules">' + rules.join('') + '</ul>' +
       (list.length ? '<div class="se-chips">' + list.map(function (s) {
         return '<span class="se-chip">' + plink(s.name) + '<b>+' + s.endBonus + '</b></span>';
@@ -25001,7 +25152,7 @@ img { max-width: 100%; }
   (function () {
     var box = document.getElementById('leader');
     var top = rows.filter(function (s) { return s.place === 1 && s.w + s.l > 0; });
-    if (!top.length) return;
+    if (!top.length || SE) return;
     var s = top[0], tied = top.length > 1, next = rows.filter(function (r) { return r.place > 1; })[0];
     function pic(p) {
       var slug = slugFor(p.name), u = HERO_ICON[p.mainHero];
