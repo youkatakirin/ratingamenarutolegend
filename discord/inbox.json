@@ -2,6 +2,20 @@
   "channel": "1180907593493925958",
   "after": "1578559740273754224",
   "base_game": 145,
-  "messages": [],
+  "messages": [
+    {
+      "id": "1578578532492386461",
+      "time": "2026-12-05T01:07:30.717000+00:00",
+      "edited": null,
+      "author": "Headdyson",
+      "result": false,
+      "embed": true,
+      "typed": null,
+      "unnumbered": true,
+      "text": "🏁 **Immortal League — матч**\n⚙️ **Режим:** <:immortal:1215094122025853000> immortal\n⏱ 72 мин · Матч #2276\n⭐ **MVP:** Initio (Обито)   🛡 **SVP:** Reyin (Хаку)\n🏆 **Победители · Акацуки**\nmilancore (Минато) [+20]\nInitio (Обито) [+25]\nlaineq (Итачи) [+20]\nMyamm (Канкуро) [+20]\n💀 **Проигравшие · Альянс**\nSAND (Зецу) [-20]\nReyin (Хаку) [-15]\nblack_reaper (Данзо) [-20]\nSoulWind (Шисуи) [-20]",
+      "files": [],
+      "ac": null
+    }
+  ],
   "ac_after": 8775
 }
