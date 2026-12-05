@@ -23746,6 +23746,11 @@ img { max-width: 100%; }
       "date": "2026-12-05",
       "kind": "rules",
       "text": "Бонусы конца сезона: организаторы (кроме milancore, SAND и Magistor) получают +1 за каждую проведённую игру; за каждый рекорд сезона владелец получает +5. Бонусы уже учтены в таблице и пересчитываются вместе с рекордами."
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "rules",
+      "text": "Рекорд «Лучший винрейт» теперь считается от 10 игр (было от 3)."
     }
   ],
   "seasonEnd": {
@@ -24805,8 +24810,8 @@ img { max-width: 100%; }
     { label: 'Получено урона за сезон', res: recBest(recTankRows, function (s) { return s.taken; }), show: fmt, sub: 'танковал больше всех' },
     { label: 'Урон по зданиям за сезон', res: recBest(recTankRows, function (s) { return s.tdmg; }), show: fmt },
     { label: 'Больше всего игр', res: recBest(rows, function (s) { return s.g; }), show: num },
-    { label: 'Лучший винрейт', res: recBest(rows, function (s) { return Math.round(s.wr * 1000) / 10; }, function (s) { return s.g >= 3; }),
-      show: function (v) { return Math.round(v) + '%'; }, sub: 'от 3 игр' },
+    { label: 'Лучший винрейт', res: recBest(rows, function (s) { return Math.round(s.wr * 1000) / 10; }, function (s) { return s.g >= 10; }),
+      show: function (v) { return Math.round(v) + '%'; }, sub: 'от 10 игр' },
     { label: 'Серия побед', res: recBest(rows, function (s) { return s.bestStreak; }, function (s) { return s.bestStreak >= 2; }), show: num, sub: 'побед подряд' }
   ];
   var GAME_RECS = [
