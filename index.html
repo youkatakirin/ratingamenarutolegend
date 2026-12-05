@@ -443,6 +443,21 @@ details.bench summary { cursor: pointer; width: fit-content; }
 
 /* Records */
 .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.se-wrap { gap: 10px; margin-bottom: 18px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold); }
+.se-wrap h3 { color: var(--gold); }
+.se-rules { margin: 0; padding-left: 18px; display: grid; gap: 4px; color: var(--soft); font-size: 14px; }
+.se-rules b { color: var(--gold); }
+.se-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.se-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 10px; background: var(--panel-2); border: 1px solid var(--line); font-weight: 600; }
+.se-chip b { color: var(--gold); font-family: var(--f-display); font-weight: 400; }
+.se-more summary { cursor: pointer; color: var(--soft); font-size: 14px; padding: 2px 0; }
+.se-more[open] summary { margin-bottom: 8px; }
+.se-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.se-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); }
+.se-who { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.se-pts { font-family: var(--f-display); font-size: 20px; color: var(--gold); grid-row: span 2; align-self: center; }
+.se-why { font-size: 12px; color: var(--muted); }
+.se-recs { grid-column: 1 / -1; font-size: 12px; color: var(--soft); line-height: 1.35; }
 .awd { background: var(--panel); border: 1px solid var(--line); padding: 18px 20px; display: grid; gap: 6px; align-content: start; }
 .awd .k { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .awd .v { font-family: var(--f-display); font-size: 36px; line-height: 1.1; color: var(--gold); font-variant-numeric: tabular-nums; }
@@ -999,6 +1014,7 @@ img { max-width: 100%; }
       <div class="panel list" id="ev-list"></div>
       <details class="bench" id="ev-more"><summary>Показать ещё</summary><div class="panel list" id="ev-rest" style="margin-top:8px"></div></details>
     </div>
+    <div class="sec se-wrap" id="se-wrap" hidden></div>
     <div class="sec-head"><h2 id="h-table">ТАБЛИЦА ЛИДЕРОВ</h2><span class="note">нажми на ник — откроется профиль игрока</span></div>
     <div class="lb-tools">
       <input id="lb-q" type="search" placeholder="Найти игрока" aria-label="Найти игрока" autocomplete="off">
@@ -23725,8 +23741,22 @@ img { max-width: 100%; }
       "date": "2026-12-04",
       "kind": "fix",
       "text": "Штрафы от главного организатора: SAND −20 (вылет, игра #133), black_reaper −20 (отказ играть — не зашёл в лобби, игра #131), laineq −20 (не выдал наказания в специальном чате)."
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "rules",
+      "text": "Бонусы конца сезона: организаторы (кроме milancore, SAND и Magistor) получают +1 за каждую проведённую игру; за каждый рекорд сезона владелец получает +5. Бонусы уже учтены в таблице и пересчитываются вместе с рекордами."
     }
-  ]
+  ],
+  "seasonEnd": {
+    "orgGame": 1,
+    "orgExcept": [
+      "milancore",
+      "SAND",
+      "Magistor"
+    ],
+    "record": 5
+  }
 }
 </script>
 
@@ -24741,6 +24771,77 @@ img { max-width: 100%; }
     var hs = Object.keys(s.heroes).sort(function (a, b) { return s.heroes[b].g - s.heroes[a].g || s.heroes[b].w - s.heroes[a].w; });
     s.mainHero = hs[0] || '';
   });
+
+  // ---------- Season records (shown on «Рекорды», and each one is worth points at the end of the season) ----------
+  function recBest(list, val, filter) {
+    var cand = list.filter(filter || function () { return true; });
+    if (!cand.length) return null;
+    var max = Math.max.apply(null, cand.map(val));
+    if (!(max > 0)) return null;
+    return { value: max, items: cand.filter(function (s) { return Math.abs(val(s) - max) < 1e-9; }) };
+  }
+  function recBestGame(val) {
+    var max = 0, items = [];
+    singleGames.forEach(function (g) {
+      var v = val(g);
+      if (v > max) { max = v; items = [g]; } else if (v === max && v > 0) items.push(g);
+    });
+    return max > 0 ? { value: max, games: items } : null;
+  }
+  var recStatRows = rows.filter(function (s) { return s.sg > 0; }), recTankRows = rows.filter(function (s) { return s.tg > 0; });
+  function num(v) { return v; }
+  var SEASON_RECS = [
+    { label: 'Больше всего MVP', res: recBest(rows, function (s) { return s.mvp; }), show: num, sub: 'лучший игрок победителей' },
+    { label: 'Больше всего SVP', res: recBest(rows, function (s) { return s.svp; }), show: num, sub: 'лучший игрок проигравших' },
+    { label: 'Убийства за сезон', res: recBest(recStatRows, function (s) { return s.k; }), show: fmt },
+    { label: 'Смерти за сезон', res: recBest(recStatRows, function (s) { return s.d; }), show: fmt },
+    { label: 'Помощь за сезон', res: recBest(recStatRows, function (s) { return s.a; }), show: fmt },
+    { label: 'Лучший KDA', res: recBest(recStatRows, function (s) { return Math.round(s.ratio * 100) / 100; }, function (s) { return s.sg >= 2; }),
+      show: function (v) { return v.toFixed(2).replace('.', ','); }, sub: '(убийства + помощь) / смерти, от 2 игр' },
+    { label: 'Урон за сезон', res: recBest(recStatRows, function (s) { return s.dmg; }), show: fmt },
+    { label: 'Крипы за сезон', res: recBest(recStatRows, function (s) { return s.cs; }), show: fmt },
+    { label: 'Крипы в среднем', res: recBest(recStatRows, function (s) { return Math.round(s.cs / s.sg); }, function (s) { return s.sg >= 3; }), show: fmt, sub: 'за игру, от 3 игр' },
+    { label: 'Золото в среднем', res: recBest(rows, function (s) { return s.gg ? Math.round(s.gold / s.gg) : 0; }, function (s) { return s.gg >= 3; }), show: fmt, sub: 'за игру, от 3 игр' },
+    { label: 'Получено урона за сезон', res: recBest(recTankRows, function (s) { return s.taken; }), show: fmt, sub: 'танковал больше всех' },
+    { label: 'Урон по зданиям за сезон', res: recBest(recTankRows, function (s) { return s.tdmg; }), show: fmt },
+    { label: 'Больше всего игр', res: recBest(rows, function (s) { return s.g; }), show: num },
+    { label: 'Лучший винрейт', res: recBest(rows, function (s) { return Math.round(s.wr * 1000) / 10; }, function (s) { return s.g >= 3; }),
+      show: function (v) { return Math.round(v) + '%'; }, sub: 'от 3 игр' },
+    { label: 'Серия побед', res: recBest(rows, function (s) { return s.bestStreak; }, function (s) { return s.bestStreak >= 2; }), show: num, sub: 'побед подряд' }
+  ];
+  var GAME_RECS = [
+    { label: 'Урон за игру', res: recBestGame(function (g) { return g.x.dmg || 0; }), show: fmt },
+    { label: 'Убийств за игру', res: recBestGame(function (g) { return g.x.kda[0]; }), show: num },
+    { label: 'Помощи за игру', res: recBestGame(function (g) { return g.x.kda[2]; }), show: num },
+    { label: 'Крипы за игру', res: recBestGame(function (g) { return g.x.cs || 0; }), show: fmt },
+    { label: 'Золото за игру', res: recBestGame(function (g) { return g.x.gold || 0; }), show: fmt },
+    { label: 'Урон по зданиям за игру', res: recBestGame(function (g) { return g.x.tdmg || 0; }), show: fmt },
+    { label: 'Получено урона за игру', res: recBestGame(function (g) { return g.x.taken || 0; }), show: fmt }
+  ];
+  function recHolders(r) {
+    if (!r.res) return [];
+    var seen = {};
+    return (r.res.items ? r.res.items.map(function (s) { return s.name; }) : r.res.games.map(function (g) { return g.x.p; }))
+      .filter(function (n) { if (seen[n]) return false; seen[n] = true; return true; });
+  }
+
+  // ---------- End-of-season bonus (data.seasonEnd) ----------
+  // organizers (except the ones listed) get points for every game they ran; every record holder gets points per record
+  var SE = data.seasonEnd || null, seRows = [];
+  rows.forEach(function (s) { s.orgGames = 0; s.recs = []; s.endBonus = 0; });
+  if (SE) {
+    var seBy = {}, seExcept = {};
+    rows.forEach(function (s) { seBy[s.name] = s; });
+    (SE.orgExcept || []).forEach(function (n) { seExcept[String(n).toLowerCase()] = true; });
+    matches.forEach(function (m) { var o = m.org && seBy[m.org]; if (o && !seExcept[m.org.toLowerCase()]) o.orgGames++; });
+    SEASON_RECS.concat(GAME_RECS).forEach(function (r) { recHolders(r).forEach(function (n) { if (seBy[n]) seBy[n].recs.push(r.label); }); });
+    rows.forEach(function (s) {
+      s.endBonus = s.orgGames * (SE.orgGame || 0) + s.recs.length * (SE.record || 0);
+      s.pts += s.endBonus;
+      if (s.endBonus) seRows.push(s);
+    });
+  }
+
   rows.sort(function (a, b) { return b.pts - a.pts || b.wr - a.wr || b.g - a.g || a.name.localeCompare(b.name); });
   var place = 0, prev = null;
   rows.forEach(function (s, i) {
@@ -24749,6 +24850,29 @@ img { max-width: 100%; }
   });
   rows.forEach(function (s) { slugFor(s.name); });
 
+  // ---------- End-of-season bonus on the main screen ----------
+  (function () {
+    var box = document.getElementById('se-wrap');
+    if (!SE || !box) return;
+    var list = seRows.slice().sort(function (a, b) { return b.endBonus - a.endBonus || a.place - b.place; });
+    var rules = [];
+    if (SE.orgGame) rules.push('<li><b>+' + SE.orgGame + '</b> организатору за каждую проведённую игру' + (SE.orgExcept && SE.orgExcept.length ? ' (кроме ' + SE.orgExcept.map(esc).join(', ') + ')' : '') + '</li>');
+    if (SE.record) rules.push('<li><b>+' + SE.record + '</b> за каждый <a href="#records" data-go="records">рекорд сезона</a> — у кого рекорд в конце сезона, тот и получает</li>');
+    box.hidden = false;
+    box.innerHTML = '<div class="sec-head"><h3>БОНУСЫ КОНЦА СЕЗОНА</h3><span class="note">уже учтены в таблице и меняются вместе с рекордами</span></div>' +
+      '<ul class="se-rules">' + rules.join('') + '</ul>' +
+      (list.length ? '<div class="se-chips">' + list.map(function (s) {
+        return '<span class="se-chip">' + plink(s.name) + '<b>+' + s.endBonus + '</b></span>';
+      }).join('') + '</div><details class="se-more"><summary>За что начислено</summary><div class="se-list">' + list.map(function (s) {
+        var parts = [];
+        if (s.orgGames) parts.push('орг: ' + s.orgGames + ' ' + plural(s.orgGames, 'игра', 'игры', 'игр') + ' → +' + s.orgGames * SE.orgGame);
+        if (s.recs.length) parts.push('рекорды: ' + s.recs.length + ' → +' + s.recs.length * SE.record);
+        return '<div class="se-row"><span class="se-who">' + plink(s.name) + '</span><span class="se-pts">+' + s.endBonus + '</span>' +
+          '<span class="se-why">' + parts.join(' · ') + '</span>' +
+          (s.recs.length ? '<span class="se-recs">' + s.recs.map(esc).join(', ') + '</span>' : '') + '</div>';
+      }).join('') + '</div></details>' : '<p class="note">Пока бонусов ни у кого нет.</p>');
+  })();
+
   // ---------- Season over time ----------
   function ptsAt(s, n) {
     var sum = 0;
@@ -24756,6 +24880,7 @@ img { max-width: 100%; }
     extraPens.forEach(function (p) {
       if (p.p === s.name && (p.match || lastN) <= n) sum += typeof p.points === 'number' ? p.points : -BAN_PTS;
     });
+    if (n >= lastN) sum += s.endBonus || 0;
     return sum;
   }
   // Standings right after game n: same order and shared places as the leaderboard.
@@ -25104,60 +25229,12 @@ img { max-width: 100%; }
 
   // ---------- Records ----------
   (function () {
-    function best(list, val, filter) {
-      var cand = list.filter(filter || function () { return true; });
-      if (!cand.length) return null;
-      var max = Math.max.apply(null, cand.map(val));
-      if (!(max > 0)) return null;
-      return { value: max, items: cand.filter(function (s) { return Math.abs(val(s) - max) < 1e-9; }) };
-    }
     function names(items) {
       var shown = items.slice(0, 4).map(function (s) { return plink(s.name); });
       if (items.length > 4) shown.push('<span class="muted">и ещё ' + (items.length - 4) + '</span>');
       return shown.join('<span class="muted">·</span>');
     }
-    var cards = [];
-    function add(label, res, show, sub) {
-      cards.push({ label: label, res: res, show: show, sub: sub });
-    }
-    var statRows = rows.filter(function (s) { return s.sg > 0; });
-    add('Больше всего MVP', best(rows, function (s) { return s.mvp; }), function (v) { return v; }, 'лучший игрок победителей');
-    add('Больше всего SVP', best(rows, function (s) { return s.svp; }), function (v) { return v; }, 'лучший игрок проигравших');
-    add('Убийства за сезон', best(statRows, function (s) { return s.k; }), fmt);
-    add('Смерти за сезон', best(statRows, function (s) { return s.d; }), fmt);
-    add('Помощь за сезон', best(statRows, function (s) { return s.a; }), fmt);
-    add('Лучший KDA', best(statRows, function (s) { return Math.round(s.ratio * 100) / 100; }, function (s) { return s.sg >= 2; }),
-      function (v) { return v.toFixed(2).replace('.', ','); }, '(убийства + помощь) / смерти, от 2 игр');
-    add('Урон за сезон', best(statRows, function (s) { return s.dmg; }), fmt);
-    add('Крипы за сезон', best(statRows, function (s) { return s.cs; }), fmt);
-    add('Крипы в среднем', best(statRows, function (s) { return Math.round(s.cs / s.sg); }, function (s) { return s.sg >= 3; }), fmt, 'за игру, от 3 игр');
-    add('Золото в среднем', best(rows, function (s) { return s.gg ? Math.round(s.gold / s.gg) : 0; }, function (s) { return s.gg >= 3; }), fmt, 'за игру, от 3 игр');
-    var tankRows = rows.filter(function (s) { return s.tg > 0; });
-    add('Получено урона за сезон', best(tankRows, function (s) { return s.taken; }), fmt, 'танковал больше всех');
-    add('Урон по зданиям за сезон', best(tankRows, function (s) { return s.tdmg; }), fmt);
-    add('Больше всего игр', best(rows, function (s) { return s.g; }), function (v) { return v; });
-    add('Лучший винрейт', best(rows, function (s) { return Math.round(s.wr * 1000) / 10; }, function (s) { return s.g >= 3; }),
-      function (v) { return Math.round(v) + '%'; }, 'от 3 игр');
-    add('Серия побед', best(rows, function (s) { return s.bestStreak; }, function (s) { return s.bestStreak >= 2; }), function (v) { return v; }, 'побед подряд');
-
-    function bestGame(val) {
-      var max = 0, items = [];
-      singleGames.forEach(function (g) {
-        var v = val(g);
-        if (v > max) { max = v; items = [g]; } else if (v === max && v > 0) items.push(g);
-      });
-      return max > 0 ? { value: max, games: items } : null;
-    }
-    var gameRecs = [
-      ['Урон за игру', bestGame(function (g) { return g.x.dmg || 0; }), fmt],
-      ['Убийств за игру', bestGame(function (g) { return g.x.kda[0]; }), function (v) { return v; }],
-      ['Помощи за игру', bestGame(function (g) { return g.x.kda[2]; }), function (v) { return v; }],
-      ['Крипы за игру', bestGame(function (g) { return g.x.cs || 0; }), fmt],
-      ['Золото за игру', bestGame(function (g) { return g.x.gold || 0; }), fmt],
-      ['Урон по зданиям за игру', bestGame(function (g) { return g.x.tdmg || 0; }), fmt],
-      ['Получено урона за игру', bestGame(function (g) { return g.x.taken || 0; }), fmt]
-    ];
-
+    var cards = SEASON_RECS;
     var html = cards.map(function (c) {
       if (!c.res) {
         return '<div class="awd empty"><span class="k">' + esc(c.label) + '</span><span class="v">—</span><span class="s">пока никто</span></div>';
@@ -25165,15 +25242,16 @@ img { max-width: 100%; }
       return '<div class="awd"><span class="k">' + esc(c.label) + '</span><span class="v">' + c.show(c.res.value) + '</span>' +
         '<span class="who">' + names(c.res.items) + '</span>' + (c.sub ? '<span class="s">' + esc(c.sub) + '</span>' : '') + '</div>';
     }).join('');
-    html += gameRecs.map(function (r) {
-      if (!r[1]) return '';
-      var g = r[1].games;
-      return '<div class="awd"><span class="k">' + esc(r[0]) + '</span><span class="v">' + r[2](r[1].value) + '</span>' +
+    html += GAME_RECS.map(function (r) {
+      if (!r.res) return '';
+      var g = r.res.games;
+      return '<div class="awd"><span class="k">' + esc(r.label) + '</span><span class="v">' + r.show(r.res.value) + '</span>' +
         '<span class="who">' + g.slice(0, 3).map(function (x) { return plink(x.x.p); }).join('<span class="muted">·</span>') + '</span>' +
         '<span class="s">' + g.slice(0, 3).map(function (x) { return 'игра #' + x.m.n + (x.x.hero ? ', ' + esc(x.x.hero) : ''); }).join(' · ') + '</span></div>';
     }).join('');
     document.getElementById('awards').innerHTML = html;
-    document.getElementById('rec-note').textContent = 'K/D/A, урон и герои — по играм со статистикой: ' + withStats + ' из ' + matches.length + '; урон по зданиям и полученный урон — со скриншотов итогов';
+    document.getElementById('rec-note').textContent = 'K/D/A, урон и герои — по играм со статистикой: ' + withStats + ' из ' + matches.length + '; урон по зданиям и полученный урон — со скриншотов итогов' +
+      (SE && SE.record ? '. Каждый рекорд в конце сезона — +' + SE.record + ' очков его владельцу' : '');
 
 
     document.getElementById('ach-all').innerHTML = ACH.map(function (a) {
@@ -25405,7 +25483,7 @@ img { max-width: 100%; }
     var view = document.getElementById('view-player');
     if (!s) { view.innerHTML = '<a class="back" href="#players" data-go="players">← Все игроки</a><p>Игрок не найден.</p>'; return; }
     var tiles = [
-      ['Очки', '<span class="' + pcls(s.pts) + '">' + signed(s.pts) + '</span>', 'место ' + s.place + ' из ' + rows.length],
+      ['Очки', '<span class="' + pcls(s.pts) + '">' + signed(s.pts) + '</span>', 'место ' + s.place + ' из ' + rows.length + (s.endBonus ? ', из них бонус конца сезона +' + s.endBonus : '')],
       ['Игры', s.g, s.w + ' ' + plural(s.w, 'победа', 'победы', 'побед') + ', ' + s.l + ' ' + plural(s.l, 'поражение', 'поражения', 'поражений')],
       ['Винрейт', pct(s.w, s.g), 'лучшая серия: ' + s.bestStreak + (s.streak >= 2 ? ', сейчас ' + s.streak + ' подряд' : '')],
       ['MVP / SVP', s.mvp + ' / ' + s.svp, 'награды за матчи']
