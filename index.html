@@ -23851,7 +23851,21 @@ img { max-width: 100%; }
       "SAND",
       "Magistor"
     ],
-    "record": 5
+    "record": 5,
+    "podium": {
+      "milancore": {
+        "src": "media/finale/sasuke.gif",
+        "pos": "50% 30%"
+      },
+      "laineq": {
+        "src": "media/finale/haku.gif",
+        "pos": "64% 50%"
+      },
+      "Myamm": {
+        "src": "media/finale/gaara.gif",
+        "pos": "50% 40%"
+      }
+    }
   }
 }
 </script>
@@ -24959,10 +24973,13 @@ img { max-width: 100%; }
     function podium(s, i) {
       if (!s) return '<div class="fin-p empty"></div>';
       var slug = slugFor(s.name), u = HERO_ICON[s.mainHero];
+      // seasonEnd.podium: an animated picture chosen for a player, shown instead of the hero icon
+      var gif = (SE.podium || {})[s.name], pic = gif && gif.src
+        ? '<img src="' + esc(gif.src) + '" alt="" decoding="async"' + (gif.pos ? ' style="object-position:' + esc(gif.pos) + '"' : '') + '>'
+        : u ? heroImg(s.mainHero) : '<span>' + esc(s.name.charAt(0).toUpperCase()) + '</span>';
       return '<div class="fin-p p' + (i + 1) + '">' +
         (i === 0 ? '<span class="fin-crown" aria-hidden="true">♛</span>' : '') +
-        '<a class="fin-pic' + (u ? '' : ' none') + '" href="#' + slug + '" data-go="' + slug + '" aria-label="Профиль ' + esc(s.name) + '">' +
-        (u ? heroImg(s.mainHero) : '<span>' + esc(s.name.charAt(0).toUpperCase()) + '</span>') + '</a>' +
+        '<a class="fin-pic' + (gif || u ? '' : ' none') + '" href="#' + slug + '" data-go="' + slug + '" aria-label="Профиль ' + esc(s.name) + '">' + pic + '</a>' +
         '<span class="fin-name">' + plink(s.name) + '</span>' +
         '<span class="fin-pts">' + signed(s.pts) + '</span>' +
         '<span class="fin-wl">' + s.w + ' – ' + s.l + ' · ' + pct(s.w, s.g) + '</span>' +
