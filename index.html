@@ -9458,7 +9458,10 @@ img { max-width: 100%; }
           "dmg": 28778,
           "lvl": 30,
           "tdmg": 3644,
-          "taken": 30210
+          "taken": 30210,
+          "noRecord": [
+            "gold"
+          ]
         },
         {
           "p": "ShikiNanaya",
@@ -24637,6 +24640,12 @@ img { max-width: 100%; }
       "date": "2026-12-13",
       "kind": "note",
       "text": "Сезон завершён: последняя игра — #149 (6 декабря), #150 отменена. Чемпион — milancore. Бонусы конца сезона начислены, итоги сезона — в разделе «Итоги сезона» на главной."
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "fix",
+      "match": 52,
+      "text": "Решение главного организатора: рекорд «Золото за игру» SAND (55 250, игра #52) аннулирован. Рекорд переходит к следующему результату — nekt0, 47 505 в игре #92."
     }
   ],
   "seasonEnd": {
@@ -25720,14 +25729,16 @@ img { max-width: 100%; }
       show: function (v) { return Math.round(v) + '%'; }, sub: 'от 10 игр' },
     { label: 'Серия побед', res: recBest(rows, function (s) { return s.bestStreak; }, function (s) { return s.bestStreak >= 2; }), show: num, sub: 'побед подряд' }
   ];
+  // x.noRecord: ['gold', ...] — an organizer annulled that player's single-game record in this game
+  function rv(g, key) { return g.x.noRecord && g.x.noRecord.indexOf(key) >= 0 ? 0 : g.x[key] || 0; }
   var GAME_RECS = [
-    { label: 'Урон за игру', res: recBestGame(function (g) { return g.x.dmg || 0; }), show: fmt },
+    { label: 'Урон за игру', res: recBestGame(function (g) { return rv(g, 'dmg'); }), show: fmt },
     { label: 'Убийств за игру', res: recBestGame(function (g) { return g.x.kda[0]; }), show: num },
     { label: 'Помощи за игру', res: recBestGame(function (g) { return g.x.kda[2]; }), show: num },
-    { label: 'Крипы за игру', res: recBestGame(function (g) { return g.x.cs || 0; }), show: fmt },
-    { label: 'Золото за игру', res: recBestGame(function (g) { return g.x.gold || 0; }), show: fmt },
-    { label: 'Урон по зданиям за игру', res: recBestGame(function (g) { return g.x.tdmg || 0; }), show: fmt },
-    { label: 'Получено урона за игру', res: recBestGame(function (g) { return g.x.taken || 0; }), show: fmt }
+    { label: 'Крипы за игру', res: recBestGame(function (g) { return rv(g, 'cs'); }), show: fmt },
+    { label: 'Золото за игру', res: recBestGame(function (g) { return rv(g, 'gold'); }), show: fmt },
+    { label: 'Урон по зданиям за игру', res: recBestGame(function (g) { return rv(g, 'tdmg'); }), show: fmt },
+    { label: 'Получено урона за игру', res: recBestGame(function (g) { return rv(g, 'taken'); }), show: fmt }
   ];
   function recHolders(r) {
     if (!r.res) return [];
