@@ -447,6 +447,162 @@ details.bench summary { cursor: pointer; width: fit-content; }
 .se-wrap[hidden] { display: none; }
 .se-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
 .se-wrap h3 { color: var(--gold); margin: 0; }
+/* ---------- Season Wrapped (stories) ---------- */
+html.wr-open, html.wr-open body { overflow: hidden; }
+.wrp { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(3, 4, 8, 0.92); backdrop-filter: blur(6px); }
+.wrp[hidden] { display: none; }
+.wr-frame {
+  position: relative; width: min(440px, 100vw); height: min(860px, 100dvh); overflow: hidden; border-radius: 22px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6); background: #000; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+@media (max-width: 480px) { .wr-frame { width: 100vw; height: 100dvh; border-radius: 0; } }
+.wr-bars { position: absolute; z-index: 5; top: 12px; left: 12px; right: 52px; display: flex; gap: 4px; }
+.wr-bars span { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.32); overflow: hidden; }
+.wr-bars i { display: block; height: 100%; width: 0; background: #fff; }
+.wr-x {
+  position: absolute; z-index: 6; top: 4px; right: 6px; width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25); color: #fff; font-size: 18px; cursor: pointer;
+}
+.wr-x:focus-visible, .wr-act button:focus-visible, .wr-pick input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.wr-stage { position: absolute; inset: 0; cursor: pointer; }
+.wr-slide { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; opacity: 0; visibility: hidden; transform: scale(1.04); transition: opacity 0.45s ease, transform 0.6s ease, visibility 0s 0.45s; }
+.wr-slide.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.45s ease, transform 0.6s ease; }
+.wr-body { position: relative; z-index: 2; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 64px 28px 40px; color: #fff; }
+.wr-in { opacity: 0; }
+.wr-slide.on .wr-in { animation: wr-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) both; }
+.wr-slide.on .wr-pop { animation-name: wr-pop; animation-duration: 0.8s; }
+.wr-slide.on .wr-rise { animation-name: wr-rise; animation-duration: 0.9s; }
+@keyframes wr-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes wr-pop { 0% { opacity: 0; transform: scale(0.4) rotate(-8deg); } 70% { opacity: 1; transform: scale(1.08) rotate(2deg); } 100% { opacity: 1; transform: none; } }
+@keyframes wr-rise { from { opacity: 0; transform: translateY(120%); } to { opacity: 1; transform: none; } }
+.wrp.paused .wr-slide.on .wr-in, .wrp.paused .wr-deco { animation-play-state: paused; }
+/* decorative shapes drifting behind the text */
+.wr-deco { position: absolute; inset: -20%; z-index: 1; pointer-events: none; }
+.wr-deco::before, .wr-deco::after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); opacity: 0.55; animation: wr-drift 14s ease-in-out infinite alternate; }
+.wr-deco::before { width: 70%; height: 46%; left: 48%; top: 6%; background: var(--b1, rgba(255, 255, 255, 0.18)); }
+.wr-deco::after { width: 80%; height: 50%; left: -16%; top: 58%; background: var(--b2, rgba(0, 0, 0, 0.2)); animation-delay: -6s; border-radius: 42% 58% 60% 40%; }
+@keyframes wr-drift { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-8%, 6%) rotate(24deg); } }
+/* palettes */
+.g-intro { background: linear-gradient(160deg, #6a11cb 0%, #b927fc 45%, #ff4e8a 100%); --b1: #ffd23f; --b2: #2b0a5e; }
+.g-lime { background: linear-gradient(170deg, #c6f432 0%, #34d36b 100%); --b1: #0b6e4f; --b2: #f8ff9e; }
+.g-lime .wr-body, .g-gold .wr-body { color: #0b0d12; }
+.g-fire { background: linear-gradient(160deg, #ff8a00 0%, #ff3d54 60%, #b0004c 100%); --b1: #ffe14d; --b2: #5c0024; }
+.g-ocean { background: linear-gradient(165deg, #00b4ff 0%, #2f5bff 55%, #3a12a8 100%); --b1: #7cf7ff; --b2: #12063f; }
+.g-violet { background: linear-gradient(160deg, #3d0b9e 0%, #8e2de2 50%, #ff4e8a 100%); --b1: #ff9ef0; --b2: #14002e; }
+.g-split { background: linear-gradient(90deg, #1667d9 0%, #1667d9 50%, #c8102e 50%, #c8102e 100%); --b1: rgba(255, 255, 255, 0.12); --b2: rgba(0, 0, 0, 0.22); }
+.g-night { background: radial-gradient(120% 70% at 50% 0%, #3a2a6d, #0d1030 70%); --b1: #ff4e8a; --b2: #2fd1ff; }
+.g-pink { background: linear-gradient(160deg, #ff4ecd 0%, #ff6a5c 60%, #ffb13d 100%); --b1: #6a11cb; --b2: #fff1a8; }
+.g-teal { background: linear-gradient(165deg, #00d2a8 0%, #0b7a8f 60%, #06345a 100%); --b1: #b6ff6b; --b2: #021b33; }
+.g-stage { background: radial-gradient(60% 45% at 50% 18%, rgba(255, 220, 140, 0.35), transparent 70%), linear-gradient(180deg, #14100a, #050608); --b1: rgba(255, 201, 74, 0.22); --b2: rgba(255, 255, 255, 0.05); }
+.g-gold { background: linear-gradient(160deg, #fff1a8 0%, #ffc94a 40%, #ff8a00 100%); --b1: #fff; --b2: #b85a00; }
+.g-card { background: radial-gradient(90% 60% at 50% 10%, #2a2340, #07080d 75%); --b1: rgba(255, 78, 138, 0.25); --b2: rgba(47, 155, 255, 0.2); }
+/* type */
+.wr-kick { font-size: 12px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.85; }
+.wr-mega { display: block; font-family: var(--f-display); font-size: clamp(44px, 13vw, 66px); line-height: 0.95; letter-spacing: 0.01em; overflow-wrap: anywhere; }
+.wr-big { display: block; font-family: var(--f-display); font-size: clamp(30px, 9vw, 42px); line-height: 1.05; overflow-wrap: anywhere; }
+.wr-date { display: inline-block; font-family: var(--f-display); font-size: 18px; padding: 6px 12px; border: 2px solid currentColor; border-radius: 999px; }
+.wr-lead { display: block; font-family: var(--f-display); font-size: 24px; line-height: 1.15; }
+.wr-num { display: block; font-family: var(--f-display); font-size: clamp(84px, 30vw, 132px); line-height: 0.9; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.wr-unit { display: block; font-family: var(--f-display); font-size: 30px; line-height: 1; }
+.wr-sub { display: block; font-size: 15px; font-weight: 600; opacity: 0.9; margin-top: 4px; }
+.wr-p { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 500; }
+.wr-p b { font-family: var(--f-display); font-weight: 400; }
+.wr-tap { font-size: 13px; letter-spacing: 0.08em; opacity: 0.8; animation: wr-blink 1.6s ease-in-out infinite; }
+@keyframes wr-blink { 50% { opacity: 0.35; } }
+.dark { color: #0b0d12; }
+/* hero icons */
+.wr-hi { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; flex: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); }
+.wr-hi.lg { width: 132px; height: 132px; border-radius: 22px; }
+.wr-hi.xl { width: 180px; height: 180px; border-radius: 28px; }
+.wr-pop .wr-hi, .wr-pop .wr-face { display: block; }
+.wr-face { display: grid; place-items: center; width: 96px; height: 96px; overflow: hidden; border-radius: 50%; border: 4px solid currentColor; background: rgba(0, 0, 0, 0.25); flex: none; }
+.wr-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wr-face b { font-family: var(--f-display); font-size: 40px; }
+.wr-face.xl { width: 200px; height: 200px; border-width: 6px; box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.15), 0 20px 50px rgba(0, 0, 0, 0.4); }
+.wr-face.md { width: 120px; height: 120px; }
+.wr-face.sm { width: 64px; height: 64px; border-width: 3px; }
+/* lists */
+.wr-rank { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
+.wr-rank li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 14px; background: rgba(0, 0, 0, 0.2); }
+.wr-rank .n { font-family: var(--f-display); font-size: 26px; width: 26px; text-align: center; }
+.wr-rank .t { display: grid; min-width: 0; } .wr-rank .t b { font-family: var(--f-display); font-weight: 400; font-size: 20px; } .wr-rank .t i { font-style: normal; font-size: 13px; opacity: 0.85; }
+.wr-rank.sm li { padding: 6px 8px; } .wr-rank.sm .wr-hi { width: 40px; height: 40px; } .wr-rank.sm .t b { font-size: 17px; } .wr-rank.sm .n { font-size: 20px; }
+.wr-vs { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.wr-vs.dark { gap: 44px; }
+.wr-vs .side { display: grid; justify-items: center; } .wr-vs .side b { font-family: var(--f-display); font-weight: 400; font-size: 96px; line-height: 1; } .wr-vs .side i { font-style: normal; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.wr-vs .colon { font-family: var(--f-display); font-size: 64px; opacity: 0.7; }
+.wr-facts { display: grid; gap: 12px; }
+.wr-facts .f { display: grid; padding: 14px 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); }
+.wr-facts .f b { font-family: var(--f-display); font-weight: 400; font-size: 40px; line-height: 1; } .wr-facts .f i { font-style: normal; font-size: 14px; opacity: 0.85; margin-top: 4px; }
+.wr-kings { display: grid; gap: 12px; }
+.wr-kings .k { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 18px; background: rgba(0, 0, 0, 0.2); }
+.wr-kings .t { display: grid; min-width: 0; } .wr-kings .t i { font-style: normal; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+.wr-kings .t b { font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: 1.1; overflow-wrap: anywhere; } .wr-kings .t em { font-style: normal; font-weight: 700; font-size: 14px; }
+.wr-orgs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: o; }
+.wr-orgs li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); }
+.wr-orgs b { font-family: var(--f-display); font-weight: 400; font-size: 22px; } .wr-orgs i { font-style: normal; font-weight: 700; }
+.wr-pod { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: end; gap: 8px; margin-top: 18px; }
+.wr-pod .p { display: grid; justify-items: center; gap: 4px; text-align: center; min-width: 0; }
+.wr-pod .p b { font-family: var(--f-display); font-weight: 400; font-size: 16px; overflow-wrap: anywhere; } .wr-pod .p em { font-style: normal; font-weight: 700; color: #ffd36b; }
+.wr-pod .wr-face { width: 76px; height: 76px; } .wr-pod .p1 .wr-face { width: 108px; height: 108px; border-color: #ffc94a; box-shadow: 0 0 34px rgba(255, 201, 74, 0.6); }
+.wr-pod .st { display: grid; place-items: center; width: 100%; margin-top: 6px; font-family: var(--f-display); font-size: 30px; border-radius: 10px 10px 0 0; background: rgba(255, 255, 255, 0.14); height: 70px; }
+.wr-pod .p1 .st { height: 120px; font-size: 48px; background: linear-gradient(180deg, #ffc94a, #b87a10); color: #1a1205; }
+.wr-pod .p2 .st { height: 90px; background: linear-gradient(180deg, #e3e9f2, #8a95a6); color: #11151c; }
+.wr-pod .p3 .st { background: linear-gradient(180deg, #e2a46c, #8a4e22); color: #1a0d04; }
+.wr-pod .p1 b { font-size: 20px; }
+.wr-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wr-stats span { display: grid; padding: 12px 8px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); text-align: center; }
+.wr-stats b { font-family: var(--f-display); font-weight: 400; font-size: 20px; overflow-wrap: anywhere; } .wr-stats i { font-style: normal; font-size: 12px; opacity: 0.85; }
+.wr-stats.big { grid-template-columns: 1fr; gap: 10px; }
+.wr-stats.big span { grid-template-columns: auto 1fr; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; }
+.wr-stats.big b { font-size: 56px; line-height: 1; min-width: 70px; text-align: center; } .wr-stats.big i { font-size: 15px; }
+.wr-mvph { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 6px 0 14px; }
+.wr-mvph span { position: relative; } .wr-mvph b { position: absolute; right: -6px; bottom: -6px; min-width: 22px; padding: 0 5px; border-radius: 11px; background: #0b0d12; color: #ffc94a; font-size: 13px; text-align: center; line-height: 22px; }
+/* confetti on the champion slide */
+.confetti .wr-deco { inset: 0; background-image:
+  radial-gradient(6px 3px at 10% 10%, #ff3d54 50%, transparent 52%), radial-gradient(4px 7px at 25% 30%, #2f5bff 50%, transparent 52%),
+  radial-gradient(6px 4px at 40% 5%, #fff 50%, transparent 52%), radial-gradient(5px 8px at 55% 25%, #8e2de2 50%, transparent 52%),
+  radial-gradient(7px 3px at 70% 12%, #00b37a 50%, transparent 52%), radial-gradient(4px 6px at 85% 35%, #ff3d54 50%, transparent 52%),
+  radial-gradient(6px 3px at 92% 8%, #2f5bff 50%, transparent 52%), radial-gradient(5px 5px at 18% 45%, #fff 50%, transparent 52%),
+  radial-gradient(4px 8px at 63% 48%, #ff8a00 50%, transparent 52%), radial-gradient(7px 4px at 33% 60%, #8e2de2 50%, transparent 52%);
+  background-size: 100% 50%; animation: wr-confetti 3.2s linear infinite; }
+.confetti .wr-deco::before, .confetti .wr-deco::after { display: none; }
+@keyframes wr-confetti { from { background-position: 0 -50%; } to { background-position: 0 150%; } }
+/* forms and buttons inside the story */
+.wr-act { cursor: auto; }
+.wr-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.wr-pick input { flex: 1 1 170px; }
+.wr-pick input { flex: 1; min-width: 0; padding: 14px 16px; border: 0; border-radius: 999px; font: inherit; font-size: 16px; color: #0b0d12; background: #fff; }
+.wr-pick button, .wr-actions button {
+  padding: 14px 18px; border: 0; border-radius: 999px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; color: #fff; background: #0b0d12;
+}
+.wr-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.wr-actions button { flex: 1 1 auto; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35); }
+.wr-actions button:hover, .wr-pick button:hover { filter: brightness(1.15); }
+/* summary card */
+.wr-card { display: grid; justify-items: center; gap: 8px; padding: 22px 18px 18px; border-radius: 24px; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+.wr-card.g-lime { color: #0b0d12; }
+.wr-card .c-kick { font-size: 11px; font-weight: 800; letter-spacing: 0.3em; }
+.wr-card .c-name { font-family: var(--f-display); font-weight: 400; font-size: 32px; line-height: 1; overflow-wrap: anywhere; }
+.wr-card .c-arc { font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.22); }
+.wr-card .c-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; margin-top: 4px; }
+.wr-card .c-grid span { display: grid; padding: 8px 4px; border-radius: 12px; background: rgba(0, 0, 0, 0.2); }
+.wr-card .c-grid b { font-family: var(--f-display); font-weight: 400; font-size: 22px; } .wr-card .c-grid i { font-style: normal; font-size: 11px; opacity: 0.85; }
+.wr-card .c-heroes { display: flex; gap: 8px; } .wr-card .c-heroes .wr-hi { width: 44px; height: 44px; }
+.wr-card .c-mate { font-size: 13px; font-weight: 600; } .wr-card .c-foot { font-size: 11px; opacity: 0.75; letter-spacing: 0.08em; }
+.g-card .wr-body { gap: 12px; padding-top: 52px; }
+@media (max-height: 700px) { .wr-body { gap: 10px; padding-top: 52px; } .wr-num { font-size: 84px; } .wr-face.xl { width: 150px; height: 150px; } .wr-hi.xl { width: 140px; height: 140px; } .wr-rank li { padding: 6px 8px; } .wr-card .c-grid b { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { .wr-slide.on .wr-in { animation-duration: 0.01s; } .wr-deco, .wr-deco::before, .wr-deco::after, .wr-tap { animation: none; } }
+/* finale buttons once the season is over */
+.fin-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.fin-cta {
+  display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-family: var(--f-display); font-size: 18px; text-decoration: none;
+  color: #1a1205; background: linear-gradient(100deg, #ffe39a, var(--gold), #ff9a3d); box-shadow: 0 10px 30px rgba(255, 170, 40, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.fin-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255, 170, 40, 0.5); }
+.fin-cta.alt { color: #fff; background: linear-gradient(100deg, #8e2de2, #ff4e8a); box-shadow: 0 10px 30px rgba(255, 78, 138, 0.35); }
+
 /* ---------- season finale ---------- */
 .fin {
   position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 22px; padding: 34px 30px 26px;
@@ -480,6 +636,7 @@ details.bench summary { cursor: pointer; width: fit-content; }
 }
 @keyframes fin-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
 .fin-sub { margin: 0; max-width: 620px; color: var(--soft); font-size: 16px; }
+.fin-champ { color: var(--gold); font-weight: 700; }
 .fin-clock { display: grid; justify-items: center; gap: 2px; margin-top: 6px; }
 .fin-clock .l { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 .fin-clock .v { font-family: var(--f-display); font-size: clamp(28px, 5vw, 44px); color: var(--ink); font-variant-numeric: tabular-nums; text-shadow: 0 0 18px rgba(255, 201, 74, 0.35); }
@@ -24475,6 +24632,11 @@ img { max-width: 100%; }
       "date": "2026-12-05",
       "kind": "rules",
       "text": "Рекорд «Лучший винрейт» теперь считается от 10 игр (было от 3)."
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "note",
+      "text": "Сезон завершён: последняя игра — #149 (6 декабря), #150 отменена. Чемпион — milancore. Бонусы конца сезона начислены, итоги сезона — в разделе «Итоги сезона» на главной."
     }
   ],
   "seasonEnd": {
@@ -24502,7 +24664,9 @@ img { max-width: 100%; }
         "src": "media/finale/kakashi.gif",
         "pos": "38% 30%"
       }
-    }
+    },
+    "done": true,
+    "closed": "2026-12-13"
   }
 }
 </script>
@@ -25630,11 +25794,14 @@ img { max-width: 100%; }
       var fight = played.filter(function (s) { return s.place >= 3 && top[2].pts - s.pts <= 20; });
       if (fight.length > 1) race.push('За бронзу бьются ' + fight.map(function (s) { return plink(s.name) + ' <b>' + signed(s.pts) + '</b>'; }).join(', '));
     }
-    var when = SE.date ? '<div class="fin-clock" id="fin-clock" role="timer" aria-live="off"></div>' : '<div class="fin-clock soon">Дата финала — совсем скоро</div>';
+    var when = SE.done
+      ? '<div class="fin-ctas"><a class="fin-cta" href="#wrapped" data-go="wrapped">▶ Итоги сезона</a><a class="fin-cta alt" href="#wrapped~pick" data-go="wrapped~pick">Мои итоги</a></div>'
+      : SE.date ? '<div class="fin-clock" id="fin-clock" role="timer" aria-live="off"></div>' : '<div class="fin-clock soon">Дата финала — совсем скоро</div>';
+    if (SE.done && top[1]) race = ['Чемпион опередил второе место на <b>' + (top[0].pts - top[1].pts) + '</b> ' + plural(top[0].pts - top[1].pts, 'очко', 'очка', 'очков')];
     box.innerHTML = '<div class="fin-fx" aria-hidden="true"></div>' +
       '<div class="fin-head"><span class="fin-kick">Naruto Legend 3.0 · рейтинг Immortal</span>' +
-      '<h2 class="fin-title">ФИНАЛ СЕЗОНА</h2>' +
-      '<p class="fin-sub">Рейтинг подходит к концу. Каждая игра теперь решает, чьё имя останется на вершине.</p>' + when + '</div>' +
+      '<h2 class="fin-title">' + (SE.done ? 'СЕЗОН ЗАВЕРШЁН' : 'ФИНАЛ СЕЗОНА') + '</h2>' +
+      '<p class="fin-sub">' + (SE.done && top[0] ? 'Чемпион сезона — <b class="fin-champ">' + esc(top[0].name) + '</b>. Спасибо всем, кто играл, организовывал и болел.' : 'Рейтинг подходит к концу. Каждая игра теперь решает, чьё имя останется на вершине.') + '</p>' + when + '</div>' +
       '<div class="fin-podium">' + pod + '</div>' +
       (race.length ? '<div class="fin-race">' + race.map(function (r) { return '<span>' + r + '</span>'; }).join('') + '</div>' : '') +
       '<div class="fin-nums">' +
@@ -25647,7 +25814,7 @@ img { max-width: 100%; }
       '<div class="se-wrap" id="se-wrap" hidden></div>';
     box.hidden = false;
     document.getElementById('hero').classList.add('finale-on');
-    if (SE.date) {
+    if (SE.date && !SE.done) {
       var end = new Date(SE.date).getTime(), clock = document.getElementById('fin-clock');
       var tick = function () {
         var left = Math.max(0, end - Date.now()), d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, mi = Math.floor(left / 6e4) % 60, se = Math.floor(left / 1e3) % 60;
@@ -25669,7 +25836,7 @@ img { max-width: 100%; }
     if (SE.orgGame) rules.push('<li><b>+' + SE.orgGame + '</b> организатору за каждую проведённую игру' + (SE.orgExcept && SE.orgExcept.length ? ' (кроме ' + SE.orgExcept.map(esc).join(', ') + ')' : '') + '</li>');
     if (SE.record) rules.push('<li><b>+' + SE.record + '</b> за каждый <a href="#records" data-go="records">рекорд сезона</a> — у кого рекорд в конце сезона, тот и получает</li>');
     box.hidden = false;
-    box.innerHTML = '<div class="se-head"><h3>БОНУСЫ КОНЦА СЕЗОНА</h3><span class="note">уже учтены в таблице и меняются вместе с рекордами</span></div>' +
+    box.innerHTML = '<div class="se-head"><h3>БОНУСЫ КОНЦА СЕЗОНА</h3><span class="note">' + (SE.done ? 'начислены по итогам сезона и учтены в таблице' : 'уже учтены в таблице и меняются вместе с рекордами') + '</span></div>' +
       '<ul class="se-rules">' + rules.join('') + '</ul>' +
       (list.length ? '<div class="se-chips">' + list.map(function (s) {
         return '<span class="se-chip">' + plink(s.name) + '<b>+' + s.endBonus + '</b></span>';
@@ -27828,6 +27995,418 @@ img { max-width: 100%; }
   // ---------- Routing ----------
   var VIEWS = ['table', 'matches', 'players', 'heroes', 'records', 'player', 'vs', 'rules', 'tier', 'log', 'week', 'fame', 'form'];
   var current = 'table', shown = null;
+  // ---------- Season Wrapped: stories about the season and about each player (#wrapped, #wrapped~p-nick) ----------
+  var WR = (function () {
+    var root = null, loaded = '', slides = [], idx = -1, raf = 0, t0 = 0, done = 0, held = false, holdT = 0, mode = '', who = null;
+    var DUR = 6500, MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    var played = rows.filter(function (s) { return s.g > 0; });
+    function mins(d) { var p = String(d || '').split(':').map(Number); return p.length === 2 && !isNaN(p[0]) ? p[0] + (p[1] || 0) / 60 : 0; }
+    function day(iso) { var d = String(iso || '').slice(0, 10).split('-'); return d.length === 3 ? +d[2] + ' ' + MONTHS[+d[1] - 1] : ''; }
+    function sp(n) { return fmt(Math.round(n)); }
+    function hero(name, cls) { return heroPic(name, 'wr-hi' + (cls ? ' ' + cls : '')); }
+    function face(name, cls) {
+      var gif = SE && (SE.podium || {})[name], s = stats[name];
+      if (gif && gif.src) return '<span class="wr-face ' + (cls || '') + '"><img src="' + esc(gif.src) + '" alt=""' + (gif.pos ? ' style="object-position:' + esc(gif.pos) + '"' : '') + '></span>';
+      return '<span class="wr-face ' + (cls || '') + '">' + (s && HERO_ICON[s.mainHero] ? heroImg(s.mainHero) : '<b>' + esc(name.charAt(0).toUpperCase()) + '</b>') + '</span>';
+    }
+    function count(n, extra) { return '<span class="wr-count" data-to="' + n + '"' + (extra || '') + '>0</span>'; }
+    function inn(html, d, cls) { return '<div class="wr-in' + (cls ? ' ' + cls : '') + '" style="--d:' + (d || 0) + 's">' + html + '</div>'; }
+    var first = matches[0], last = matches[matches.length - 1];
+    var season = (data.seasonStart ? day(data.seasonStart) : day(first && first.date)) + ' — ' + day(last && last.date) + ' ' + String(last ? last.date : '').slice(0, 4);
+
+    // ---- season facts ----
+    var totalMin = 0, kills = 0, dmg = 0, fpGames = 0, fpWins = 0, sideW = { alliance: 0, akatsuki: 0 }, heroes = {}, orgs = {};
+    matches.forEach(function (m) {
+      totalMin += mins(m.duration);
+      if (m.kills) kills += m.kills[0] + m.kills[1];
+      sideW[m.winner] = (sideW[m.winner] || 0) + 1;
+      if (m.firstPick) { fpGames++; if (m.firstPick === m.winner) fpWins++; }
+      if (m.org) orgs[m.org] = (orgs[m.org] || 0) + 1;
+      SIDES.forEach(function (side) {
+        (m[side] || []).forEach(function (x) {
+          dmg += x.dmg || 0;
+          var h = heroes[x.hero] || (heroes[x.hero] = { name: x.hero, g: 0, w: 0 });
+          h.g++; if (m.winner === side) h.w++;
+        });
+      });
+    });
+    var heroList = Object.keys(heroes).map(function (k) { return heroes[k]; });
+    var topHeroes = heroList.slice().sort(function (a, b) { return b.g - a.g || b.w - a.w; }).slice(0, 5);
+    var fair = heroList.filter(function (h) { return h.g >= 10; });
+    var luckyHero = fair.slice().sort(function (a, b) { return b.w / b.g - a.w / a.g || b.g - a.g; })[0];
+    var unluckyHero = fair.slice().sort(function (a, b) { return a.w / a.g - b.w / b.g || b.g - a.g; })[0];
+    var timed = matches.filter(function (m) { return mins(m.duration) > 0; });
+    var longest = timed.slice().sort(function (a, b) { return mins(b.duration) - mins(a.duration); })[0];
+    var shortest = timed.slice().sort(function (a, b) { return mins(a.duration) - mins(b.duration); })[0];
+    var bloodiest = matches.filter(function (m) { return m.kills; }).sort(function (a, b) { return b.kills[0] + b.kills[1] - a.kills[0] - a.kills[1]; })[0];
+    function king(key) { var best = played.slice().sort(function (a, b) { return b[key] - a[key] || a.place - b.place; })[0]; return best && best[key] > 0 ? best : null; }
+    var mvpKing = king('mvp'), svpKing = king('svp'), streakKing = king('bestStreak');
+    var orgList = Object.keys(orgs).sort(function (a, b) { return orgs[b] - orgs[a]; });
+    var champ = played[0];
+
+    function seasonSlides() {
+      var L = [];
+      L.push({ bg: 'g-intro', html:
+        inn('<span class="wr-kick">Naruto Legend 3.0 · рейтинг Immortal</span>', 0) +
+        inn('<span class="wr-mega">IMMORTAL<br>WRAPPED</span>', 0.15) +
+        inn('<span class="wr-date">' + esc(season) + '</span>', 0.45) +
+        inn('<p class="wr-p">' + matches.length + ' ' + plural(matches.length, 'игра', 'игры', 'игр') + '. ' + played.length + ' ' + plural(played.length, 'игрок', 'игрока', 'игроков') + '. Один чемпион.</p>', 0.7) +
+        inn('<span class="wr-tap">нажми, чтобы начать →</span>', 1.2) });
+      var hours = Math.round(totalMin / 60);
+      L.push({ bg: 'g-lime', html:
+        inn('<span class="wr-lead">Вместе мы провели в игре</span>', 0) +
+        inn('<span class="wr-num">' + count(hours) + '</span>', 0.2) +
+        inn('<span class="wr-unit">' + plural(hours, 'час', 'часа', 'часов') + '</span>', 0.35) +
+        inn('<p class="wr-p">Это ' + (totalMin / 1440).toFixed(1).replace('.', ',') + ' суток без перерыва. В среднем одна игра шла ' + Math.round(totalMin / Math.max(1, timed.length)) + ' минут.</p>', 0.7) });
+      L.push({ bg: 'g-fire', html:
+        inn('<span class="wr-lead">За сезон было</span>', 0) +
+        inn('<span class="wr-num">' + count(kills) + '</span>', 0.2) +
+        inn('<span class="wr-unit">' + plural(kills, 'убийство', 'убийства', 'убийств') + '</span>', 0.35) +
+        inn('<p class="wr-p">и <b>' + (dmg / 1e6).toFixed(1).replace('.', ',') + ' млн</b> урона по героям. Примерно ' + Math.round(kills / Math.max(1, matches.length)) + ' убийств за игру.</p>', 0.7) });
+      L.push({ bg: 'g-ocean', html:
+        inn('<span class="wr-lead">Герои сезона</span>', 0) +
+        '<ol class="wr-rank">' + topHeroes.map(function (h, i) {
+          return '<li class="wr-in" style="--d:' + (0.2 + i * 0.15) + 's"><b class="n">' + (i + 1) + '</b>' + hero(h.name) +
+            '<span class="t"><b>' + esc(h.name) + '</b><i>' + h.g + ' ' + plural(h.g, 'пик', 'пика', 'пиков') + ' · ' + pct(h.w, h.g) + ' побед</i></span></li>';
+        }).join('') + '</ol>' });
+      if (luckyHero) L.push({ bg: 'g-violet', html:
+        inn('<span class="wr-lead">Самый победный герой</span>', 0) +
+        inn(hero(luckyHero.name, 'xl'), 0.2, 'wr-pop') +
+        inn('<span class="wr-big">' + esc(luckyHero.name) + '</span>', 0.4) +
+        inn('<p class="wr-p"><b>' + pct(luckyHero.w, luckyHero.g) + '</b> побед в ' + luckyHero.g + ' ' + plural(luckyHero.g, 'игре', 'играх', 'играх') + '.' +
+          (unluckyHero && unluckyHero !== luckyHero ? ' А меньше всех везло ' + esc(unluckyHero.name) + ': ' + pct(unluckyHero.w, unluckyHero.g) + '.' : '') + '</p>', 0.65) });
+      L.push({ bg: 'g-split', html:
+        inn('<span class="wr-lead">Альянс против Акацуки</span>', 0) +
+        '<div class="wr-vs">' + inn('<span class="side ally"><b>' + count(sideW.alliance) + '</b><i>Альянс</i></span>', 0.2) +
+        inn('<span class="colon">:</span>', 0.3) + inn('<span class="side aka"><b>' + count(sideW.akatsuki) + '</b><i>Акацуки</i></span>', 0.4) + '</div>' +
+        (fpGames ? inn('<p class="wr-p">Команда с первым пиком выиграла <b>' + pct(fpWins, fpGames) + '</b> игр. Пик решал не всё.</p>', 0.7) : '') });
+      if (longest) L.push({ bg: 'g-night', html:
+        inn('<span class="wr-lead">Игры, которые запомнились</span>', 0) +
+        '<div class="wr-facts">' +
+        inn('<span class="f"><b>' + esc(longest.duration) + '</b><i>самая долгая — #' + longest.n + ', ' + day(longest.date) + '</i></span>', 0.2) +
+        (shortest ? inn('<span class="f"><b>' + esc(shortest.duration) + '</b><i>самая быстрая — #' + shortest.n + ', ' + day(shortest.date) + '</i></span>', 0.4) : '') +
+        (bloodiest ? inn('<span class="f"><b>' + (bloodiest.kills[0] + bloodiest.kills[1]) + '</b><i>убийств в самой кровавой — #' + bloodiest.n + ' (' + bloodiest.kills[0] + ' : ' + bloodiest.kills[1] + ')</i></span>', 0.6) : '') +
+        '</div>' });
+      L.push({ bg: 'g-pink', html:
+        inn('<span class="wr-lead">Короли сезона</span>', 0) +
+        '<div class="wr-kings">' +
+        (mvpKing ? inn(face(mvpKing.name, 'sm') + '<span class="t"><i>больше всех MVP</i><b>' + esc(mvpKing.name) + '</b><em>' + mvpKing.mvp + ' MVP</em></span>', 0.2, 'k') : '') +
+        (svpKing ? inn(face(svpKing.name, 'sm') + '<span class="t"><i>больше всех SVP</i><b>' + esc(svpKing.name) + '</b><em>' + svpKing.svp + ' SVP</em></span>', 0.4, 'k') : '') +
+        (streakKing ? inn(face(streakKing.name, 'sm') + '<span class="t"><i>самая длинная серия</i><b>' + esc(streakKing.name) + '</b><em>' + streakKing.bestStreak + ' ' + plural(streakKing.bestStreak, 'победа', 'победы', 'побед') + ' подряд</em></span>', 0.6, 'k') : '') +
+        '</div>' });
+      if (orgList.length) L.push({ bg: 'g-teal', html:
+        inn('<span class="wr-lead">Без них не было бы ни одной игры</span>', 0) +
+        '<ol class="wr-orgs">' + orgList.slice(0, 6).map(function (o, i) {
+          return '<li class="wr-in" style="--d:' + (0.2 + i * 0.12) + 's"><b>' + esc(o) + '</b><i>' + orgs[o] + ' ' + plural(orgs[o], 'игра', 'игры', 'игр') + '</i></li>';
+        }).join('') + '</ol>' + inn('<p class="wr-p">Спасибо организаторам.</p>', 1) });
+      var pod = played.slice(0, 3);
+      if (pod.length) L.push({ bg: 'g-stage', html:
+        inn('<span class="wr-lead">Финальный пьедестал</span>', 0) +
+        '<div class="wr-pod">' + [pod[1], pod[0], pod[2]].map(function (s, j) {
+          if (!s) return '<span></span>';
+          var place = pod.indexOf(s) + 1, delay = place === 1 ? 2.1 : place === 2 ? 1.2 : 0.4;
+          return '<div class="p p' + place + ' wr-in wr-rise" style="--d:' + delay + 's">' + face(s.name) + '<b>' + esc(s.name) + '</b><em>' + signed(s.pts) + '</em><span class="st">' + place + '</span></div>';
+        }).join('') + '</div>' });
+      if (champ) L.push({ bg: 'g-gold', confetti: true, html:
+        inn('<span class="wr-kick dark">Чемпион сезона</span>', 0) +
+        inn(face(champ.name, 'xl'), 0.2, 'wr-pop') +
+        inn('<span class="wr-mega dark">' + esc(champ.name) + '</span>', 0.5) +
+        inn('<p class="wr-p dark"><b>' + signed(champ.pts) + '</b> · ' + champ.w + ' – ' + champ.l + ' · ' + pct(champ.w, champ.g) + ' побед · ' + champ.mvp + ' MVP</p>', 0.8) });
+      L.push({ bg: 'g-intro', stay: true, html: pickHTML('А теперь — твой сезон', 'Выбери свой ник и посмотри, каким был сезон для тебя.') });
+      return L;
+    }
+    function pickHTML(title, sub) {
+      return inn('<span class="wr-big">' + title + '</span>', 0) + inn('<p class="wr-p">' + sub + '</p>', 0.2) +
+        inn('<form class="wr-pick wr-act" autocomplete="off"><input list="wr-names" name="n" placeholder="Твой ник" aria-label="Твой ник" required>' +
+          '<datalist id="wr-names">' + played.map(function (s) { return '<option value="' + esc(s.name) + '">'; }).join('') + '</datalist>' +
+          '<button type="submit">Мои итоги</button></form>', 0.35) +
+        inn('<div class="wr-actions wr-act"><button type="button" data-wr="season">Итоги сезона заново</button><button type="button" data-wr="close">На сайт</button></div>', 0.5);
+    }
+
+    // ---- personal facts ----
+    var archeKeys = [
+      { k: 'kpg', name: 'Палач', c: 'g-fire', txt: 'Ты приходил за фрагами — и уходил с ними.', unit: 'убийств за игру' },
+      { k: 'apg', name: 'Душа команды', c: 'g-teal', txt: 'Твои ассисты выигрывали драки, которые другие даже не замечали.', unit: 'помощи за игру' },
+      { k: 'dpgInv', name: 'Неуловимый', c: 'g-ocean', txt: 'Ты был в каждой драке, но поймать тебя почти никто не мог.', unit: 'смертей за игру', inv: true },
+      { k: 'cspg', name: 'Фармер', c: 'g-lime', txt: 'Крипы боялись тебя больше, чем вражеские герои.', unit: 'крипов за игру' },
+      { k: 'tkpg', name: 'Скала', c: 'g-night', txt: 'Ты принимал удары на себя, чтобы команда жила.', unit: 'полученного урона за игру' },
+      { k: 'tdpg', name: 'Разрушитель', c: 'g-violet', txt: 'Башни падали там, где проходил ты.', unit: 'урона по зданиям за игру' },
+      { k: 'dmpg', name: 'Пушка', c: 'g-pink', txt: 'Урон — твой родной язык.', unit: 'урона по героям за игру' }
+    ];
+    function metrics(s) {
+      return s.sg >= 3 ? { kpg: s.k / s.sg, apg: s.a / s.sg, dpgInv: -s.d / s.sg, cspg: s.cs / s.sg, dmpg: s.dmg / s.sg,
+        tkpg: s.tg >= 3 ? s.taken / s.tg : null, tdpg: s.tg >= 3 ? s.tdmg / s.tg : null } : null;
+    }
+    var pool = played.map(function (s) { return metrics(s); }).filter(Boolean), norm = {};
+    archeKeys.forEach(function (a) {
+      var v = pool.map(function (m) { return m[a.k]; }).filter(function (x) { return x !== null; });
+      var mean = v.reduce(function (p, x) { return p + x; }, 0) / Math.max(1, v.length);
+      var sd = Math.sqrt(v.reduce(function (p, x) { return p + (x - mean) * (x - mean); }, 0) / Math.max(1, v.length)) || 1;
+      norm[a.k] = { mean: mean, sd: sd };
+    });
+    function archetype(s) {
+      var m = metrics(s);
+      if (!m) return { name: 'Новичок сезона', c: 'g-intro', txt: 'Пара игр — и ты уже в истории рейтинга. Дальше — больше.' };
+      var best = null;
+      archeKeys.forEach(function (a) {
+        if (m[a.k] === null) return;
+        var z = (m[a.k] - norm[a.k].mean) / norm[a.k].sd;
+        if (!best || z > best.z) best = { a: a, z: z, v: m[a.k] };
+      });
+      var a = best.a, v = Math.abs(best.v), avg = Math.abs(norm[a.k].mean);
+      return { name: a.name, c: a.c, txt: a.txt, line: (v >= 100 ? sp(v) : v.toFixed(1).replace('.', ',')) + ' ' + a.unit + ' — в среднем по сезону ' + (avg >= 100 ? sp(avg) : avg.toFixed(1).replace('.', ',')) };
+    }
+    var rankCache = null;
+    function ranks() {
+      if (!rankCache) rankCache = matches.map(function (m) { return { n: m.n, r: rankAt(m.n) }; });
+      return rankCache;
+    }
+    function better(list, v, key) { var lower = list.filter(function (s) { return s[key] < v; }).length; return Math.round(100 * lower / Math.max(1, list.length - 1)); }
+
+    function playerSlides(name) {
+      var s = stats[name], L = [];
+      if (!s || !s.g) return seasonSlides();
+      var arc = archetype(s), myMin = s.games.reduce(function (p, g) { return p + mins(g.m.duration); }, 0), myH = Math.round(myMin / 60);
+      L.push({ bg: arc.c, html:
+        inn('<span class="wr-kick">Immortal Wrapped · ' + esc(season) + '</span>', 0) +
+        inn(face(name, 'xl'), 0.15, 'wr-pop') +
+        inn('<span class="wr-mega">' + esc(name) + '</span>', 0.4) +
+        inn('<p class="wr-p">Это был твой сезон. Давай вспомним, каким он был.</p>', 0.7) +
+        inn('<span class="wr-tap">нажми, чтобы продолжить →</span>', 1.2) });
+      L.push({ bg: 'g-lime', html:
+        inn('<span class="wr-lead">За сезон ты сыграл</span>', 0) +
+        inn('<span class="wr-num">' + count(s.g) + '</span>', 0.2) +
+        inn('<span class="wr-unit">' + plural(s.g, 'игру', 'игры', 'игр') + '</span>', 0.35) +
+        inn('<p class="wr-p">Это <b>' + myH + ' ' + plural(myH, 'час', 'часа', 'часов') + '</b> в игре. Больше, чем у <b>' + better(played, s.g, 'g') + '%</b> игроков сезона.</p>', 0.7) });
+      var hs = Object.keys(s.heroes).sort(function (a, b) { return s.heroes[b].g - s.heroes[a].g || s.heroes[b].w - s.heroes[a].w; }).slice(0, 5);
+      if (hs.length) L.push({ bg: 'g-ocean', html:
+        inn('<span class="wr-lead">Твои герои</span>', 0) +
+        inn(hero(hs[0], 'lg'), 0.15, 'wr-pop') +
+        inn('<span class="wr-big">' + esc(hs[0]) + '</span><span class="wr-sub">' + s.heroes[hs[0]].g + ' ' + plural(s.heroes[hs[0]].g, 'игра', 'игры', 'игр') + ' · ' + s.heroes[hs[0]].w + ' – ' + (s.heroes[hs[0]].g - s.heroes[hs[0]].w) + '</span>', 0.3) +
+        (hs.length > 1 ? '<ol class="wr-rank sm" start="2">' + hs.slice(1).map(function (h, i) {
+          var x = s.heroes[h];
+          return '<li class="wr-in" style="--d:' + (0.55 + i * 0.12) + 's"><b class="n">' + (i + 2) + '</b>' + hero(h) + '<span class="t"><b>' + esc(h) + '</b><i>' + x.g + ' ' + plural(x.g, 'игра', 'игры', 'игр') + ' · ' + x.w + ' – ' + (x.g - x.w) + '</i></span></li>';
+        }).join('') + '</ol>' : '') });
+      var bestG = s.games.filter(function (g) { return g.x.kda; }).sort(function (a, b) {
+        function sc(g) { return (g.x.dmg || 0) / 1000 + g.x.kda[0] * 2 + g.x.kda[2] - g.x.kda[1] + (g.won ? 15 : 0) + (g.x.award === 'MVP' ? 8 : g.x.award ? 3 : 0); }
+        return sc(b) - sc(a);
+      })[0];
+      if (bestG) L.push({ bg: 'g-fire', html:
+        inn('<span class="wr-lead">Твоя лучшая игра</span>', 0) +
+        inn('<span class="wr-big">#' + bestG.m.n + '</span><span class="wr-sub">' + day(bestG.m.date) + ' · ' + (bestG.won ? 'победа' : 'поражение') + (bestG.x.award ? ' · ' + bestG.x.award : '') + '</span>', 0.15) +
+        inn(hero(bestG.x.hero, 'lg'), 0.3, 'wr-pop') +
+        '<div class="wr-stats">' +
+        inn('<span><b>' + bestG.x.kda.join('/') + '</b><i>K/D/A</i></span>', 0.5) +
+        inn('<span><b>' + sp(bestG.x.dmg || 0) + '</b><i>урона</i></span>', 0.6) +
+        inn('<span><b>' + esc(bestG.x.hero) + '</b><i>герой</i></span>', 0.7) + '</div>' });
+      var mates = Object.keys(s.mates).filter(function (n) { return s.mates[n].g >= 3; })
+        .sort(function (a, b) { return s.mates[b].w - s.mates[a].w || s.mates[b].w / s.mates[b].g - s.mates[a].w / s.mates[a].g; });
+      var foes = Object.keys(s.foes || {}).filter(function (n) { return s.foes[n].g >= 3; })
+        .sort(function (a, b) { return (s.foes[b].g - s.foes[b].w) - (s.foes[a].g - s.foes[a].w) || s.foes[a].w / s.foes[a].g - s.foes[b].w / s.foes[b].g; });
+      if (mates.length || foes.length) L.push({ bg: 'g-pink', html:
+        inn('<span class="wr-lead">Люди твоего сезона</span>', 0) +
+        '<div class="wr-kings">' +
+        (mates[0] ? inn(face(mates[0], 'sm') + '<span class="t"><i>лучший напарник</i><b>' + esc(mates[0]) + '</b><em>' + s.mates[mates[0]].w + ' ' + plural(s.mates[mates[0]].w, 'победа', 'победы', 'побед') + ' вместе · ' + pct(s.mates[mates[0]].w, s.mates[mates[0]].g) + '</em></span>', 0.2, 'k') : '') +
+        (foes[0] ? inn(face(foes[0], 'sm') + '<span class="t"><i>твой кошмар</i><b>' + esc(foes[0]) + '</b><em>обыграл тебя ' + (s.foes[foes[0]].g - s.foes[foes[0]].w) + ' ' + plural(s.foes[foes[0]].g - s.foes[foes[0]].w, 'раз', 'раза', 'раз') + '</em></span>', 0.45, 'k') : '') +
+        '</div>' });
+      var best = Infinity, bestN = null;
+      ranks().forEach(function (r) { var p = r.r[name]; if (p && p < best && s.games.some(function (g) { return g.m.n <= r.n; })) { best = p; bestN = r.n; } });
+      L.push({ bg: 'g-violet', html:
+        inn('<span class="wr-lead">Твой путь в таблице</span>', 0) +
+        '<div class="wr-stats big">' +
+        (bestN ? inn('<span><b>' + best + '</b><i>лучшее место · после #' + bestN + '</i></span>', 0.2) : '') +
+        inn('<span><b>' + s.bestStreak + '</b><i>' + plural(s.bestStreak, 'победа', 'победы', 'побед') + ' подряд — лучшая серия</i></span>', 0.4) +
+        inn('<span><b>' + s.place + '</b><i>финальное место · ' + signed(s.pts) + '</i></span>', 0.6) + '</div>' });
+      var mvpH = Object.keys(s.heroes).filter(function (h) { return s.heroes[h].mvp; }).sort(function (a, b) { return s.heroes[b].mvp - s.heroes[a].mvp; });
+      L.push({ bg: 'g-gold', html:
+        inn('<span class="wr-lead dark">Твои награды</span>', 0) +
+        '<div class="wr-vs dark">' + inn('<span class="side"><b>' + count(s.mvp) + '</b><i>MVP</i></span>', 0.2) +
+        inn('<span class="side"><b>' + count(s.svp) + '</b><i>SVP</i></span>', 0.35) + '</div>' +
+        (mvpH.length ? inn('<div class="wr-mvph">' + mvpH.slice(0, 6).map(function (h) { return '<span>' + hero(h) + '<b>' + s.heroes[h].mvp + '</b></span>'; }).join('') + '</div><p class="wr-p dark">MVP чаще всего — на ' + esc(mvpH[0]) + '</p>', 0.55)
+          : inn('<p class="wr-p dark">' + (s.svp ? 'Даже в поражениях ты был лучшим в своей команде.' : 'Награды впереди — в следующем сезоне.') + '</p>', 0.55)) });
+      L.push({ bg: arc.c, html:
+        inn('<span class="wr-lead">Твой стиль</span>', 0) +
+        inn('<span class="wr-mega">' + esc(arc.name) + '</span>', 0.2, 'wr-pop') +
+        inn('<p class="wr-p">' + esc(arc.txt) + '</p>', 0.5) +
+        (arc.line ? inn('<span class="wr-sub">' + esc(arc.line) + '</span>', 0.75) : '') });
+      L.push({ bg: 'g-card', stay: true, html: cardHTML(s, arc, hs, mates[0]) });
+      return L;
+    }
+    function cardHTML(s, arc, hs, mate) {
+      return '<div class="wr-card wr-in ' + arc.c + '" style="--d:0s">' +
+        '<span class="c-kick">IMMORTAL WRAPPED</span>' + face(s.name, 'md') +
+        '<b class="c-name">' + esc(s.name) + '</b><span class="c-arc">' + esc(arc.name) + '</span>' +
+        '<div class="c-grid"><span><b>' + s.place + '</b><i>место</i></span><span><b>' + signed(s.pts) + '</b><i>очки</i></span>' +
+        '<span><b>' + s.g + '</b><i>игр</i></span><span><b>' + pct(s.w, s.g) + '</b><i>побед</i></span>' +
+        '<span><b>' + s.mvp + '</b><i>MVP</i></span><span><b>' + s.bestStreak + '</b><i>серия</i></span></div>' +
+        (hs.length ? '<div class="c-heroes">' + hs.slice(0, 3).map(function (h) { return hero(h); }).join('') + '</div>' : '') +
+        (mate ? '<span class="c-mate">лучший напарник — ' + esc(mate) + '</span>' : '') +
+        '<span class="c-foot">' + esc(season) + '</span></div>' +
+        inn('<div class="wr-actions wr-act"><button type="button" data-wr="png">Сохранить картинку</button><button type="button" data-wr="link">Ссылка на мои итоги</button></div>', 0.3) +
+        inn('<div class="wr-actions wr-act"><button type="button" data-wr="pick">Итоги другого игрока</button><button type="button" data-wr="season">Итоги сезона</button></div>', 0.4);
+    }
+
+    // ---- shareable picture ----
+    function png() {
+      var s = stats[who]; if (!s) return;
+      var arc = archetype(s), W = 1080, H = 1920, cv = document.createElement('canvas'), x = cv.getContext('2d');
+      cv.width = W; cv.height = H;
+      var cols = { 'g-fire': ['#ff5e3a', '#ff2a68'], 'g-teal': ['#00c9a7', '#0b6e8a'], 'g-ocean': ['#2f9bff', '#5b2dff'], 'g-lime': ['#c6f432', '#2fd16b'],
+        'g-night': ['#3a2a6d', '#0d1030'], 'g-violet': ['#8e2de2', '#ff4e8a'], 'g-pink': ['#ff4ecd', '#ff8a3d'], 'g-intro': ['#8e2de2', '#ff4e8a'] }[arc.c] || ['#8e2de2', '#ff4e8a'];
+      var gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, cols[0]); gr.addColorStop(1, cols[1]);
+      x.fillStyle = gr; x.fillRect(0, 0, W, H);
+      x.fillStyle = 'rgba(0,0,0,0.18)'; x.beginPath(); x.arc(W * 0.85, H * 0.12, 360, 0, 7); x.fill();
+      x.beginPath(); x.arc(W * 0.1, H * 0.9, 420, 0, 7); x.fill();
+      var FD = getComputedStyle(document.documentElement).getPropertyValue('--f-display') || 'sans-serif';
+      var dark = arc.c === 'g-lime', ink = dark ? '#0b0d12' : '#ffffff';
+      x.textAlign = 'center'; x.fillStyle = ink;
+      x.font = '44px ' + FD; x.fillText('IMMORTAL WRAPPED', W / 2, 150);
+      x.font = '34px ' + FD; x.globalAlpha = 0.8; x.fillText(season, W / 2, 205); x.globalAlpha = 1;
+      function finish(img) {
+        if (img) {
+          var S = 460, X0 = (W - S) / 2, Y0 = 280;
+          x.save(); x.beginPath(); x.rect(X0, Y0, S, S); x.clip();
+          var r = Math.max(S / img.width, S / img.height), iw = img.width * r, ih = img.height * r;
+          x.drawImage(img, X0 + (S - iw) / 2, Y0 + (S - ih) / 2, iw, ih); x.restore();
+          x.lineWidth = 10; x.strokeStyle = ink; x.strokeRect(X0, Y0, S, S);
+        }
+        var fs = 120; x.font = fs + 'px ' + FD; while (x.measureText(s.name).width > W - 120 && fs > 50) x.font = (fs -= 6) + 'px ' + FD;
+        x.fillText(s.name, W / 2, 900);
+        x.font = '56px ' + FD; x.globalAlpha = 0.9; x.fillText(arc.name, W / 2, 985); x.globalAlpha = 1;
+        var cells = [[s.place, 'место'], [signed(s.pts), 'очки'], [s.g, 'игр'], [pct(s.w, s.g), 'побед'], [s.mvp, 'MVP'], [s.bestStreak, 'серия']];
+        cells.forEach(function (c, i) {
+          var cx = W / 2 + ((i % 3) - 1) * 320, cy = 1150 + Math.floor(i / 3) * 230;
+          x.fillStyle = 'rgba(0,0,0,0.2)'; x.fillRect(cx - 145, cy - 100, 290, 200);
+          x.fillStyle = ink; x.font = '84px ' + FD; x.fillText(String(c[0]), cx, cy + 10);
+          x.font = '36px ' + FD; x.globalAlpha = 0.8; x.fillText(c[1], cx, cy + 70); x.globalAlpha = 1;
+        });
+        var hs = Object.keys(s.heroes).sort(function (a, b) { return s.heroes[b].g - s.heroes[a].g; }).slice(0, 3);
+        x.font = '40px ' + FD; x.fillText('Герои: ' + hs.join(' · '), W / 2, 1680);
+        x.font = '30px ' + FD; x.globalAlpha = 0.75; x.fillText('youkatakirin.github.io/ratingamenarutolegend', W / 2, 1830); x.globalAlpha = 1;
+        cv.toBlob(function (b) {
+          if (!b) return;
+          var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'immortal-wrapped-' + s.name.replace(/[^\w.-]+/g, '_') + '.png';
+          document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        }, 'image/png');
+      }
+      var gif = SE && (SE.podium || {})[s.name], src = gif && gif.src ? gif.src : HERO_ICON[s.mainHero];
+      if (!src) { finish(null); return; }
+      var img = new Image(); img.onload = function () { finish(img); }; img.onerror = function () { finish(null); }; img.src = src;
+    }
+
+    // ---- player of the stories ----
+    function build() {
+      if (root) return;
+      root = document.createElement('div');
+      root.className = 'wrp'; root.id = 'wrapped'; root.hidden = true;
+      root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Итоги сезона');
+      root.innerHTML = '<div class="wr-frame"><div class="wr-bars"></div><button type="button" class="wr-x" aria-label="Закрыть итоги">✕</button>' +
+        '<button type="button" class="wr-sound" hidden></button><div class="wr-stage" aria-live="polite"></div></div>';
+      document.body.appendChild(root);
+      var stage = root.querySelector('.wr-stage');
+      root.querySelector('.wr-x').addEventListener('click', function () { close(); });
+      root.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-wr]');
+        if (b) {
+          var a = b.getAttribute('data-wr');
+          if (a === 'close') close();
+          else if (a === 'season') go('wrapped');
+          else if (a === 'pick') { load(seasonSlides(), 'season', null); loaded = 's'; to(slides.length - 1); }
+          else if (a === 'png') png();
+          else if (a === 'link') {
+            var url = location.href.split('#')[0] + '#wrapped~' + slugFor(who);
+            try { navigator.clipboard.writeText(url).then(function () { b.textContent = 'Ссылка скопирована'; }); } catch (err) { prompt('Ссылка на итоги', url); }
+          }
+          return;
+        }
+        if (e.target.closest('.wr-act, .wr-x') || holdT === -1) return;
+        if (e.target.closest('.wr-stage')) {
+          var r = stage.getBoundingClientRect();
+          if (e.clientX - r.left < r.width / 3) to(idx - 1); else to(idx + 1);
+        }
+      });
+      root.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = (e.target.elements.n.value || '').trim().toLowerCase();
+        var hit = played.filter(function (s) { return s.name.toLowerCase() === v; })[0] || played.filter(function (s) { return s.name.toLowerCase().indexOf(v) === 0; })[0];
+        if (hit) go('wrapped~' + slugFor(hit.name));
+        else { var inp = e.target.elements.n; inp.value = ''; inp.placeholder = 'Такого ника нет в сезоне'; inp.focus(); }
+      });
+      stage.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('.wr-act')) return;
+        holdT = setTimeout(function () { held = true; holdT = -1; root.classList.add('paused'); }, 260);
+      });
+      function release() {
+        if (holdT && holdT !== -1) clearTimeout(holdT);
+        if (held) { held = false; root.classList.remove('paused'); t0 = performance.now() - done; setTimeout(function () { holdT = 0; }, 0); } else holdT = 0;
+      }
+      stage.addEventListener('pointerup', release); stage.addEventListener('pointercancel', release); stage.addEventListener('pointerleave', release);
+      document.addEventListener('keydown', function (e) {
+        if (root.hidden || e.target.closest && e.target.closest('input')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); to(idx + 1); }
+        else if (e.key === 'ArrowLeft') to(idx - 1);
+      });
+    }
+    function load(list, m, name) {
+      slides = list; mode = m; who = name;
+      root.querySelector('.wr-bars').innerHTML = slides.map(function () { return '<span><i></i></span>'; }).join('');
+      root.querySelector('.wr-stage').innerHTML = slides.map(function (sl, i) {
+        return '<section class="wr-slide ' + sl.bg + (sl.confetti ? ' confetti' : '') + '" data-i="' + i + '" aria-hidden="true"><div class="wr-deco" aria-hidden="true"></div><div class="wr-body">' + sl.html + '</div></section>';
+      }).join('');
+      idx = -1;
+    }
+    function animateCounts(el) {
+      el.querySelectorAll('.wr-count').forEach(function (c) {
+        var to = +c.getAttribute('data-to'), start = performance.now(), D = 1100;
+        (function step(now) {
+          var k = Math.min(1, (now - start) / D), e = 1 - Math.pow(1 - k, 3);
+          c.textContent = fmt(Math.round(to * e));
+          if (k < 1 && !root.hidden) requestAnimationFrame(step);
+        })(start);
+      });
+    }
+    function to(i) {
+      if (i < 0) i = 0;
+      if (i >= slides.length) { if (mode === 'season') i = slides.length - 1; else { i = slides.length - 1; } }
+      if (i === idx) return;
+      idx = i;
+      var els = root.querySelectorAll('.wr-slide'), bars = root.querySelectorAll('.wr-bars i');
+      els.forEach(function (el, j) {
+        var on = j === i; el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true');
+        el.classList.toggle('past', j < i);
+      });
+      bars.forEach(function (b, j) { b.style.width = j < i ? '100%' : '0%'; });
+      animateCounts(els[i]);
+      done = 0; t0 = performance.now();
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+    }
+    function tick(now) {
+      if (root.hidden) return;
+      var bars = root.querySelectorAll('.wr-bars i'), stay = slides[idx] && slides[idx].stay;
+      if (!held) done = now - t0;
+      var k = stay ? 1 : Math.min(1, done / DUR);
+      if (bars[idx]) bars[idx].style.width = (k * 100) + '%';
+      if (!stay && k >= 1 && idx < slides.length - 1) { to(idx + 1); return; }
+      raf = requestAnimationFrame(tick);
+    }
+    function open(name, at) {
+      build();
+      var key = name ? 'p:' + name : 's';
+      if (key !== loaded) { load(name ? playerSlides(name) : seasonSlides(), name ? 'player' : 'season', name || null); loaded = key; }
+      root.hidden = false; document.documentElement.classList.add('wr-open');
+      to(at === 'pick' ? slides.length - 1 : idx < 0 ? 0 : idx);
+      setTimeout(function () { var x = root.querySelector('.wr-x'); if (x) x.focus({ preventScroll: true }); }, 50);
+    }
+    function close(fromRoute) {
+      if (!root || root.hidden) return;
+      root.hidden = true; document.documentElement.classList.remove('wr-open');
+      cancelAnimationFrame(raf); mode = ''; who = null; idx = -1; loaded = '';
+      if (!fromRoute) go(WR.back || 'table');
+    }
+    return { open: open, close: close, back: 'table' };
+  })();
+
   function show(view) {
     VIEWS.forEach(function (v) { document.getElementById('view-' + v).hidden = v !== view; });
     var hero = document.getElementById('hero'), heroWas = hero.hidden;
@@ -27846,6 +28425,14 @@ img { max-width: 100%; }
     try { t = (location.hash || '').slice(1); } catch (e) { t = ''; }
     if (!t) t = current;
     current = t;
+    if (t === 'wrapped' || t.indexOf('wrapped~') === 0) {
+      var wn = t.split('~')[1];
+      if (!shown) show('table');
+      WR.open(wn && wn !== 'pick' ? nameOf[wn] || null : null, wn === 'pick' ? 'pick' : '');
+      document.title = 'Итоги сезона · Рейтинг Immortal';
+      return;
+    }
+    WR.close(true); WR.back = t;
     if (t.indexOf('p-') === 0 && nameOf[t]) {
       renderPlayer(nameOf[t]); show('player'); drawPointsChart(); window.scrollTo(0, 0);
       document.title = nameOf[t] + ' · Рейтинг Immortal';
